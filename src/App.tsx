@@ -12,7 +12,14 @@ import {
 import questionsFile from "./data/questions.generated.json";
 import studyFile from "./data/study.generated.json";
 import { createBackup, parseBackup, type WrongEntry } from "./lib/backup";
-import type { ContentBlock, FillItem, QuestionBank, ShortItem, StudyContent } from "./lib/content";
+import type {
+  ContentBlock,
+  FillItem,
+  PptReference,
+  QuestionBank,
+  ShortItem,
+  StudyContent
+} from "./lib/content";
 import { gradeAnswer, type Question, type QuestionType } from "./lib/grading";
 import { takeQuestions } from "./lib/random";
 import type { ActiveSession, QuizRepository } from "./lib/storage";
@@ -25,10 +32,9 @@ interface AppProps {
   questionBank?: Question[];
   studyContent?: StudyContent;
   seedFactory?: () => number;
-  autoAdvanceMs?: number;
 }
 
-type ViewName = "home" | "objective" | "practice" | "results" | "wrongbook" | "fills" | "shorts";
+type ViewName = "home" | "objective" | "practice" | "results" | "wrongbook" | "fills" | "shorts" | "bank";
 
 interface Feedback {
   selected: string[];
@@ -78,6 +84,33 @@ function Icon({ name, size = 22 }: { name: string; size?: number }) {
     >
       {paths[name]}
     </svg>
+  );
+}
+
+function PptEvidence({ refs }: { refs?: PptReference[] }) {
+  if (!refs || refs.length === 0) return null;
+  return (
+    <section className="ppt-evidence" aria-label="PPT依据">
+      <h3>
+        <Icon name="book" size={18} /> PPT依据
+      </h3>
+      <div className="ppt-refs">
+        {refs.map((ref) => (
+          <details key={`${ref.chapterId}-${ref.page}`} className="ppt-ref">
+            <summary>
+              <strong>{ref.chapterTitle} 第{ref.page}页</strong>
+              <span>
+                {ref.section} · {ref.slideTitle}
+              </span>
+            </summary>
+            <p>
+              {ref.visual ? "图示核对：" : "关键证据："}
+              {ref.evidence}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -149,6 +182,151 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
       <mark>{block.text}</mark>
     </div>
   );
+}
+
+function ObjectiveBankReader({
+  questions,
+  sources,
+  onBack
+}: {
+  questions: Question[];
+  sources: StudyContent["sources"];
+  onBack: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [sourceId, setSourceId] = useState("all");
+  const [type, setType] = useState<"all" | QuestionType>("all");
+  const keyword = query.trim().toLowerCase();
+  const sourceMap = new Map(sources.map((source) => [source.id, source]));
+  const visible = questions.filter((question) => {
+    if (sourceId !== "all" && question.sourceId !== sourceId) return false;
+    if (type !== "all" && question.type !== type) return false;
+    if (!keyword) return true;
+    const searchable = [
+      question.stem,
+      question.analysis,
+      question.location,
+      ...question.options.map((option) => option.text)
+    ]
+      .join(" ")
+      .toLowerCase();
+    return searchable.includes(keyword);
+  });
+
+  return (
+    <div className="app-shell study-shell theme-bank">
+      <header className="topbar">
+        <button type="button" className="text-button" onClick={onBack}>
+          <Icon name="back" /> 返回
+        </button>
+        <span className="topbar-title">客观题答案对照</span>
+        <button type="button" className="brand-mini button-plain" onClick={onBack}>
+          <span className="brand-mark small">继</span>
+          <span className="desktop-only">继电保护刷题</span>
+        </button>
+      </header>
+      <main className="page">
+        <section className="page-intro">
+          <p className="eyebrow">只读题库 · 不记分 · 不写入错题本</p>
+          <h1>客观题答案对照</h1>
+          <p>直接查看全部客观题的正确答案、解析与课堂PPT依据。需要检测掌握程度时，请返回客观题闯关。</p>
+        </section>
+        <div className="reader-tools bank-tools">
+          <label className="search-box">
+            <span className="sr-only">搜索客观题</span>
+            <input
+              type="search"
+              aria-label="搜索客观题"
+              placeholder="搜索题干、选项或解析"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <SourceFilters
+            value={sourceId}
+            onChange={setSourceId}
+            sources={sources.filter((source) => questionBankCount(questions, source.id) > 0)}
+          />
+          <div className="type-filter" aria-label="题型筛选">
+            {(
+              [
+                ["all", "全部题型"],
+                ["single", "单选题"],
+                ["multiple", "多选题"],
+                ["judgment", "判断题"]
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                type="button"
+                key={value}
+                className={`filter-chip ${type === value ? "active" : ""}`}
+                aria-pressed={type === value}
+                onClick={() => setType(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="result-count">{`显示 ${visible.length} / ${questions.length} 题`}</p>
+        </div>
+        <section className="reader-list" aria-label="客观题答案列表">
+          {visible.map((question) => {
+            const source = sourceMap.get(question.sourceId)!;
+            const correctText = question.correctKeys
+              .map((key) => `${key} ${question.options.find((option) => option.key === key)?.text ?? ""}`)
+              .join("；");
+            return (
+              <article
+                key={question.id}
+                className="study-card bank-card"
+                aria-label={`${source.title} 第 ${question.originalNo} 题`}
+              >
+                <header className="card-meta">
+                  <span className="type-badge">{TYPE_LABELS[question.type]}</span>
+                  <span>{source.title}</span>
+                  <span>第 {question.originalNo} 题</span>
+                </header>
+                <h2 className="study-prompt">{question.stem}</h2>
+                <div className="bank-options">
+                  {question.options.map((option) => {
+                    const correct = question.correctKeys.includes(option.key);
+                    return (
+                      <div key={option.key} className={`bank-option ${correct ? "correct" : ""}`}>
+                        <span className="option-key">{option.key}</span>
+                        <span>{option.text}</span>
+                        {correct ? <span className="bank-correct-mark">✓ 正确选项</span> : null}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="correct-answer bank-answer">
+                  <span>正确答案</span>
+                  <strong>{correctText}</strong>
+                </div>
+                <div className="analysis-box bank-analysis">
+                  <span>答案解析</span>
+                  <p>{question.analysis}</p>
+                  <small>考点：{question.location}</small>
+                </div>
+                <PptEvidence refs={question.pptRefs} />
+              </article>
+            );
+          })}
+          {visible.length === 0 ? (
+            <div className="empty-state">
+              <Icon name="book" size={34} />
+              <h2>没有找到相关题目</h2>
+              <p>换一个关键词，或调整来源与题型筛选。</p>
+            </div>
+          ) : null}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function questionBankCount(questions: Question[], sourceId: string): number {
+  return questions.filter((question) => question.sourceId === sourceId).length;
 }
 
 function StudyReader({
@@ -257,6 +435,7 @@ function StudyReader({
                       <div className="details-body">
                         <p>{item.analysis}</p>
                         <p className="location">考点：{item.location}</p>
+                        <PptEvidence refs={item.pptRefs} />
                       </div>
                     </details>
                   </>
@@ -267,6 +446,7 @@ function StudyReader({
                         <ContentBlockView key={`${item.id}-answer-${index}`} block={block} />
                       ))}
                     </div>
+                    <PptEvidence refs={item.pptRefs} />
                     {item.detailBlocks.length > 0 ? (
                       <details className="analysis-details">
                         <summary>
@@ -306,8 +486,7 @@ export default function App({
   repository,
   questionBank = DEFAULT_BANK.questions,
   studyContent = DEFAULT_STUDY,
-  seedFactory = () => Math.floor(Math.random() * 0x7fffffff),
-  autoAdvanceMs = 520
+  seedFactory = () => Math.floor(Math.random() * 0x7fffffff)
 }: AppProps) {
   const sources = DEFAULT_BANK.sources;
   const [view, setView] = useState<ViewName>("home");
@@ -322,7 +501,6 @@ export default function App({
   const [toast, setToast] = useState("");
   const [wrongSort, setWrongSort] = useState<"count" | "recent">("count");
   const [wrongFilter, setWrongFilter] = useState<"pending" | "mastered" | "all">("pending");
-  const timerRef = useRef<number | undefined>(undefined);
   const importRef = useRef<HTMLInputElement>(null);
 
   const questionById = useMemo(() => new Map(questionBank.map((question) => [question.id, question])), [questionBank]);
@@ -343,13 +521,6 @@ export default function App({
       active = false;
     };
   }, [repository]);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-    },
-    []
-  );
 
   const pendingWrong = wrongEntries.filter((entry) => !entry.mastered);
   const totalMistakes = wrongEntries.reduce((sum, entry) => sum + entry.wrongCount, 0);
@@ -470,9 +641,6 @@ export default function App({
       const final = nextIndex >= updated.questionIds.length;
       await persistSession(updated, final);
       setFeedback({ selected: result.normalizedSelected, correct: result.correct, nextSession: updated });
-      if (result.correct) {
-        timerRef.current = window.setTimeout(() => goForward(updated), autoAdvanceMs);
-      }
     } catch {
       setToast("学习记录暂时无法保存，请检查浏览器存储权限后重试。");
     } finally {
@@ -570,6 +738,9 @@ export default function App({
   }
   if (view === "shorts") {
     return <StudyReader mode="short" items={studyContent.shorts} sources={studyContent.sources} onBack={() => navigate("home")} />;
+  }
+  if (view === "bank") {
+    return <ObjectiveBankReader questions={questionBank} sources={sources} onBack={() => navigate("objective")} />;
   }
 
   if (view === "home") {
@@ -701,18 +872,28 @@ export default function App({
           {toast ? <div className="toast" role="status">{toast}</div> : null}
           <section className="page-intro split-intro">
             <div>
-              <p className="eyebrow">即时反馈 · 自动下一题</p>
+              <p className="eyebrow">即时反馈 · 手动继续</p>
               <h1>客观题闯关</h1>
-              <p>每轮题目随机且不重复，选项保持原顺序。答对自动继续，答错读完解析再继续。</p>
+              <p>每轮题目随机且不重复，选项保持原顺序。对错都会展示完整解析，阅读后由你点击进入下一题。</p>
             </div>
-            <button type="button" className="wrongbook-button" onClick={() => navigate("wrongbook")}>
-              <Icon name="medal" />
-              <span>
-                <strong>错题本</strong>
-                <small>{pendingWrong.length} 道待巩固 · 累计做错 {totalMistakes} 次</small>
-              </span>
-              <Icon name="arrow" size={18} />
-            </button>
+            <div className="objective-actions">
+              <button type="button" className="bank-entry-button" onClick={() => navigate("bank")}>
+                <Icon name="book" />
+                <span>
+                  <strong>答案对照</strong>
+                  <small>直接查看全部189题的答案与解析</small>
+                </span>
+                <Icon name="arrow" size={18} />
+              </button>
+              <button type="button" className="wrongbook-button" onClick={() => navigate("wrongbook")}>
+                <Icon name="medal" />
+                <span>
+                  <strong>错题本</strong>
+                  <small>{pendingWrong.length} 道待巩固 · 累计做错 {totalMistakes} 次</small>
+                </span>
+                <Icon name="arrow" size={18} />
+              </button>
+            </div>
           </section>
           <section className="source-grid" aria-label="练习分组">
             {groups.map((group) => {
@@ -781,11 +962,13 @@ export default function App({
     return (
       <div className={`app-shell theme-practice ${feedback ? (feedback.correct ? "state-correct" : "state-wrong") : ""}`}>
         <header className="practice-topbar">
-          <button type="button" className="text-button" onClick={() => navigate("home")} disabled={Boolean(feedback?.correct)}>
+          <button type="button" className="text-button" onClick={() => navigate("home")} disabled={locked}>
             <Icon name="back" /> 暂存并返回
           </button>
           <span className="topbar-title">{source}</span>
-          <span className="practice-score">答对 {runtimeSession.correctCount}</span>
+          <span className="practice-score">
+            答对 {runtimeSession.correctCount + (feedback?.correct ? 1 : 0)}
+          </span>
         </header>
         <div className="progress-track" aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
@@ -842,25 +1025,22 @@ export default function App({
                 <span className="feedback-icon"><Icon name={feedback.correct ? "check" : "close"} size={24} /></span>
                 <div>
                   <h2>{feedback.correct ? "回答正确" : "回答错误"}</h2>
-                  <p>{feedback.correct ? "判断准确，正在进入下一题…" : "对照正确答案和解析，记住这道题的关键判据。"}</p>
+                  <p>{feedback.correct ? "判断准确。阅读答案与解析后，再进入下一题。" : "对照正确答案和解析，记住这道题的关键判据。"}</p>
                 </div>
               </div>
-              {!feedback.correct ? (
-                <>
-                  <div className="correct-answer">
-                    <span>正确答案</span>
-                    <strong>{correctText}</strong>
-                  </div>
-                  <div className="analysis-box">
-                    <span>答案解析</span>
-                    <p>{currentQuestion.analysis}</p>
-                    <small>考点：{currentQuestion.location}</small>
-                  </div>
-                  <button type="button" className="primary-button next-button" onClick={() => goForward(feedback.nextSession)}>
-                    {last ? "查看结果" : "下一题"} <Icon name="arrow" />
-                  </button>
-                </>
-              ) : null}
+              <div className="correct-answer">
+                <span>正确答案</span>
+                <strong>{correctText}</strong>
+              </div>
+              <div className="analysis-box">
+                <span>答案解析</span>
+                <p>{currentQuestion.analysis}</p>
+                <small>考点：{currentQuestion.location}</small>
+              </div>
+              <PptEvidence refs={currentQuestion.pptRefs} />
+              <button type="button" className="primary-button next-button" onClick={() => goForward(feedback.nextSession)}>
+                {last ? "查看结果" : "下一题"} <Icon name="arrow" />
+              </button>
             </section>
           ) : null}
         </main>
@@ -919,6 +1099,7 @@ export default function App({
                         {TYPE_LABELS[question.type]} · {question.location} · {entry.wrongCount === 1 ? "首次答错" : "再次答错"}
                       </p>
                       <p className="analysis-text">{question.analysis}</p>
+                      <PptEvidence refs={question.pptRefs} />
                     </div>
                     <strong className="wrong-count">累计做错 {entry.wrongCount} 次</strong>
                   </article>
@@ -1047,6 +1228,7 @@ export default function App({
                         </p>
                         <p>{question.analysis}</p>
                         <p className="location">考点：{question.location}</p>
+                        <PptEvidence refs={question.pptRefs} />
                       </div>
                     </details>
                     <footer className="wrongbook-actions">

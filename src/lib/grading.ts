@@ -15,6 +15,7 @@ export interface Question {
   correctKeys: string[];
   analysis: string;
   location: string;
+  pptRefs?: import("./content").PptReference[];
 }
 
 export interface GradeResult {

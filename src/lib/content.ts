@@ -1,5 +1,15 @@
 import type { Question } from "./grading";
 
+export interface PptReference {
+  chapterId: string;
+  chapterTitle: string;
+  page: number;
+  section: string;
+  slideTitle: string;
+  evidence: string;
+  visual?: boolean;
+}
+
 export interface SourceManifest {
   id: string;
   title: string;
@@ -52,6 +62,7 @@ export interface FillItem {
   answers: string[];
   analysis: string;
   location: string;
+  pptRefs?: PptReference[];
 }
 
 export interface ShortItem {
@@ -62,6 +73,7 @@ export interface ShortItem {
   prompt: string;
   answerBlocks: ContentBlock[];
   detailBlocks: ContentBlock[];
+  pptRefs?: PptReference[];
 }
 
 export interface StudyContent {

@@ -8,3 +8,5 @@ test-results/
 __pycache__/
 *.pyc
 *.log
+.ppt-work/*
+!.ppt-work/.gitkeep

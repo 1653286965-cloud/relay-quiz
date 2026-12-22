@@ -252,6 +252,49 @@ button:disabled {
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
+.objective-actions {
+  display: flex;
+  min-width: min(100%, 290px);
+  flex-direction: column;
+  gap: 9px;
+}
+
+.objective-actions .wrongbook-button {
+  width: 100%;
+}
+
+.bank-entry-button {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 16px;
+  border: 1px solid #b7d2df;
+  border-radius: 15px;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 7px 18px rgba(22, 63, 99, 0.08);
+  cursor: pointer;
+  text-align: left;
+}
+
+.bank-entry-button > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.bank-entry-button strong {
+  font-size: 0.94rem;
+}
+
+.bank-entry-button small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 .primary-button {
   color: #fff;
   background: linear-gradient(135deg, #1c5f8c, #0d6c79);
@@ -504,6 +547,10 @@ button:disabled {
   color: var(--violet);
 }
 
+.theme-bank .eyebrow {
+  color: var(--blue);
+}
+
 .theme-amber .search-box:focus-within,
 .theme-amber .filter-chip.active {
   border-color: #daa94f;
@@ -562,6 +609,15 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.type-filter {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #ebf0f2;
 }
 
 .filter-chip {
@@ -786,6 +842,143 @@ mark {
 .location {
   color: #80909d;
   font-size: 0.78rem;
+}
+
+.ppt-evidence {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid #cfe1e8;
+  border-radius: 12px;
+  background: #f3f8fb;
+}
+
+.ppt-evidence h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: #174c70;
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+}
+
+.ppt-refs {
+  display: grid;
+  gap: 6px;
+}
+
+.ppt-ref {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ppt-ref summary {
+  position: relative;
+  display: flex;
+  min-height: 38px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  padding: 7px 10px;
+  padding-right: 32px;
+  color: #30566f;
+  cursor: pointer;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.ppt-ref summary::-webkit-details-marker {
+  display: none;
+}
+
+.ppt-ref summary::after {
+  margin-left: auto;
+  content: "⌄";
+  color: #718b9d;
+}
+
+.ppt-ref[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.ppt-ref summary strong {
+  color: #145d79;
+  white-space: nowrap;
+}
+
+.ppt-ref summary span {
+  color: #526b7c;
+}
+
+.ppt-ref p {
+  padding: 8px 11px 10px;
+  margin: 0;
+  border-top: 1px solid #e4edf1;
+  color: #3d5668;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.bank-card {
+  border-top: 3px solid #80abc2;
+}
+
+.bank-options {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.bank-option {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #e0e7ea;
+  border-radius: 12px;
+  color: #536374;
+  background: #fafcfd;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.bank-option .option-key {
+  width: 32px;
+  height: 32px;
+  font-size: 0.88rem;
+}
+
+.bank-option.correct {
+  color: #175a49;
+  border-color: #70b8a2;
+  background: var(--green-soft);
+  font-weight: 700;
+}
+
+.bank-option.correct .option-key {
+  color: #fff;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.bank-correct-mark {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bank-answer {
+  padding: 12px 15px;
+  margin-top: 5px;
+  border-radius: 11px;
+  background: #eff9f5;
+}
+
+.bank-analysis {
+  padding-top: 10px;
 }
 
 .empty-state {
@@ -1527,6 +1720,11 @@ mark {
     flex-direction: column;
   }
 
+  .objective-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
   .wrongbook-button {
     width: 100%;
   }
@@ -1614,6 +1812,15 @@ mark {
     overflow-x: auto;
   }
 
+  .type-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .type-filter .filter-chip {
+    flex: 0 0 auto;
+  }
+
   .filter-chip {
     flex: 0 0 auto;
   }
@@ -1626,6 +1833,16 @@ mark {
   .fill-answer,
   .reference-answer {
     padding: 16px;
+  }
+
+  .ppt-ref summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ppt-ref summary::after {
+    position: absolute;
+    right: 12px;
   }
 
   .source-card {

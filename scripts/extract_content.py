@@ -19,6 +19,8 @@ from typing import Any
 from docx import Document
 from docx.text.paragraph import Paragraph
 
+from build_ppt_references import build_references, render as render_ppt, render_coverage_report
+
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 WORKSPACE_DIR = PROJECT_DIR.parent
@@ -367,7 +369,7 @@ def extract_source(source: dict[str, str]) -> tuple[list[dict[str, Any]], list[d
     return questions, fills, shorts, manifest
 
 
-def build_content() -> tuple[dict[str, Any], dict[str, Any]]:
+def build_content() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     all_questions: list[dict[str, Any]] = []
     all_fills: list[dict[str, Any]] = []
     all_shorts: list[dict[str, Any]] = []
@@ -389,6 +391,11 @@ def build_content() -> tuple[dict[str, Any], dict[str, Any]]:
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate study item id")
 
+    ppt_payload = build_references(all_questions, all_fills, all_shorts)
+    references = ppt_payload["referencesByItem"]
+    for item in [*all_questions, *all_fills, *all_shorts]:
+        item["pptRefs"] = references.get(item["id"], [])
+
     questions_payload = {
         "schemaVersion": 1,
         "sources": manifests,
@@ -400,7 +407,7 @@ def build_content() -> tuple[dict[str, Any], dict[str, Any]]:
         "fills": all_fills,
         "shorts": all_shorts,
     }
-    return questions_payload, study_payload
+    return questions_payload, study_payload, ppt_payload
 
 
 def render_json(payload: dict[str, Any]) -> str:
@@ -411,11 +418,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="verify generated files are current")
     args = parser.parse_args()
-    questions_payload, study_payload = build_content()
+    questions_payload, study_payload, ppt_payload = build_content()
     rendered = {
         DATA_DIR / "questions.generated.json": render_json(questions_payload),
         DATA_DIR / "study.generated.json": render_json(study_payload),
+        DATA_DIR / "ppt.generated.json": render_ppt(ppt_payload),
     }
+    report_path = PROJECT_DIR / "docs" / "ppt-coverage.md"
+    report_content = render_coverage_report(
+        ppt_payload, questions_payload["questions"], study_payload["fills"], study_payload["shorts"]
+    )
     if args.check:
         stale = [
             str(path.relative_to(PROJECT_DIR))
@@ -425,13 +437,24 @@ def main() -> int:
         if stale:
             print("Generated content is stale: " + ", ".join(stale), file=sys.stderr)
             return 1
-        print("Content check passed: 189 objective, 39 fill (41 blanks), 22 short.")
+        if not report_path.exists() or report_path.read_text(encoding="utf-8") != report_content:
+            print("Coverage report is stale: docs/ppt-coverage.md", file=sys.stderr)
+            return 1
+        print(
+            "Content check passed: 189 objective, 39 fill (41 blanks), 22 short; "
+            f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
+        )
         return 0
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     for path, content in rendered.items():
         path.write_text(content, encoding="utf-8", newline="\n")
-    print("Generated: 189 objective, 39 fill (41 blanks), 22 short.")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(report_content, encoding="utf-8", newline="\n")
+    print(
+        "Generated: 189 objective, 39 fill (41 blanks), 22 short; "
+        f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
+    )
     return 0
 
 

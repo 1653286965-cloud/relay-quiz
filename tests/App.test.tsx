@@ -64,6 +64,8 @@ describe("home and study modules", () => {
     expect(marks.every((mark) => mark.tagName === "MARK")).toBe(true);
     expect(within(card).getByText("查看解析").closest("details")).not.toHaveAttribute("open");
     expect(within(card).getByText(/返回系数等于/)).not.toBeVisible();
+    await user.click(within(card).getByText("查看解析"));
+    await expect(within(card).findByText(/第二章 第2页/)).resolves.toBeVisible();
   });
 
   it("shows the short reference answer immediately while keeping reminders folded", async () => {
@@ -95,13 +97,48 @@ describe("home and study modules", () => {
     await user.clear(screen.getByRole("searchbox", { name: "搜索简答题" }));
     await user.type(screen.getByRole("searchbox", { name: "搜索简答题" }), "线路AB末端");
     expect(screen.getByRole("table")).toHaveTextContent("Ⅱ段延时到达后动作");
+    expect(screen.getByText(/PPT依据/)).toBeVisible();
+    expect(screen.getByText(/第二章 第62页/)).toBeVisible();
+  });
+});
+
+describe("objective answer browser", () => {
+  it("shows answers, analysis and verified PPT evidence without creating practice records", async () => {
+    const user = userEvent.setup();
+    render(<App repository={repository} />);
+    await screen.findByRole("heading", { name: "继电保护刷题" });
+    await enterObjective(user);
+    await user.click(screen.getByRole("button", { name: /答案对照/ }));
+    await screen.findByRole("heading", { name: "客观题答案对照" });
+    expect(screen.getByText("显示 189 / 189 题")).toBeVisible();
+
+    await user.type(screen.getByRole("searchbox", { name: "搜索客观题" }), "有选择性电流速断的动作电流");
+    const card = screen.getByRole("article", { name: /第二章 电流保护.*第 35 题/ });
+    expect(card).toHaveTextContent("本线路末端最大短路电流");
+    expect(card).toHaveTextContent("末端故障时可能的最大短路电流");
+    expect(card.querySelectorAll(".bank-option.correct").length).toBe(1);
+    expect(within(card).getByText(/PPT依据/)).toBeVisible();
+    expect(within(card).getByText(/第二章 第23页/)).toBeVisible();
+    expect(await repository.getActiveSession()).toBeUndefined();
+    expect(await repository.getAllWrong()).toEqual([]);
+  });
+
+  it("filters the read-only bank by question type", async () => {
+    const user = userEvent.setup();
+    render(<App repository={repository} />);
+    await screen.findByRole("heading", { name: "继电保护刷题" });
+    await enterObjective(user);
+    await user.click(screen.getByRole("button", { name: /答案对照/ }));
+    await user.click(screen.getByRole("button", { name: "多选题" }));
+    expect(screen.getByText("显示 10 / 189 题")).toBeVisible();
+    expect(screen.getAllByRole("article")).toHaveLength(10);
   });
 });
 
 describe("objective practice flow", () => {
-  it("advances automatically after a correct single-choice answer", async () => {
+  it("shows the answer and explanation after a correct response and waits for manual continuation", async () => {
     const user = userEvent.setup();
-    render(<App repository={repository} seedFactory={() => 123} autoAdvanceMs={5} />);
+    render(<App repository={repository} seedFactory={() => 123} />);
     await enterObjective(user);
     await user.click(screen.getByRole("button", { name: "第一章 概述：随机10题" }));
     const chapter = questions.filter((question) => question.sourceId === "chapter-01");
@@ -110,12 +147,18 @@ describe("objective practice flow", () => {
     await screen.findByText(first.stem);
     expect(screen.getByText("第 1 / 10 题")).toBeInTheDocument();
     await answerCorrect(user, first);
+    await screen.findByText("回答正确");
+    expect(screen.getByText(first.analysis)).toBeVisible();
+    expect(screen.getByRole("button", { name: "下一题" })).toBeVisible();
+    await new Promise((resolve) => window.setTimeout(resolve, 600));
+    expect(screen.getByText("第 1 / 10 题")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "下一题" }));
     await screen.findByText("第 2 / 10 题");
   });
 
   it("locks a wrong answer, shows the explanation, and continues only after the button", async () => {
     const user = userEvent.setup();
-    render(<App repository={repository} seedFactory={() => 123} autoAdvanceMs={5} />);
+    render(<App repository={repository} seedFactory={() => 123} />);
     await enterObjective(user);
     await user.click(screen.getByRole("button", { name: "第一章 概述：随机10题" }));
     const chapter = questions.filter((question) => question.sourceId === "chapter-01");
@@ -152,14 +195,7 @@ describe("objective practice flow", () => {
       analysis: "甲和丙正确。",
       location: "测试考点"
     };
-    render(
-      <App
-        repository={repository}
-        questionBank={[multiple]}
-        seedFactory={() => 1}
-        autoAdvanceMs={5}
-      />
-    );
+    render(<App repository={repository} questionBank={[multiple]} seedFactory={() => 1} />);
     await enterObjective(user);
     await user.click(screen.getByRole("button", { name: "全部题库：全部题目" }));
     await screen.findByText(multiple.stem);
@@ -173,9 +209,52 @@ describe("objective practice flow", () => {
     expect((await repository.getAllWrong())[0]).toMatchObject({ wrongCount: 1, lastSelected: ["A"] });
   });
 
+  it("shows full feedback and a result button after a correct multiple-choice submission", async () => {
+    const user = userEvent.setup();
+    const multiple: Question = {
+      id: "q:test:multiple:2",
+      sourceId: "midterm",
+      originalNo: 2,
+      type: "multiple",
+      stem: "多选题测试：请选择甲、乙、丁",
+      options: [
+        { key: "A", text: "甲" },
+        { key: "B", text: "乙" },
+        { key: "C", text: "丙" },
+        { key: "D", text: "丁" }
+      ],
+      correctKeys: ["A", "B", "D"],
+      analysis: "甲、乙、丁正确，丙错误。",
+      location: "测试考点",
+      pptRefs: [
+        {
+          chapterId: "chapter-02",
+          chapterTitle: "第二章",
+          page: 23,
+          section: "2.1.3 电流速断保护",
+          slideTitle: "动作电流确定原则",
+          evidence: "末端故障时可能的最大短路电流"
+        }
+      ]
+    };
+    render(<App repository={repository} questionBank={[multiple]} seedFactory={() => 1} />);
+    await enterObjective(user);
+    await user.click(screen.getByRole("button", { name: "全部题库：全部题目" }));
+    for (const key of ["A", "B", "D"]) {
+      await user.click(screen.getByRole("button", { name: new RegExp(`^${key}`) }));
+    }
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
+    await screen.findByText("回答正确");
+    expect(screen.getByText(multiple.analysis)).toBeVisible();
+    expect(screen.getByText(/PPT依据/)).toBeVisible();
+    expect(screen.getByText(/第二章 第23页/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "查看结果" })).toBeVisible();
+    expect(screen.getByText("第 1 / 1 题")).toBeInTheDocument();
+  });
+
   it("finishes with statistics, a round wrong-book and cumulative mistake count", async () => {
     const user = userEvent.setup();
-    render(<App repository={repository} seedFactory={() => 123} autoAdvanceMs={2} />);
+    render(<App repository={repository} seedFactory={() => 123} />);
     await enterObjective(user);
     await user.click(screen.getByRole("button", { name: "第一章 概述：随机10题" }));
     const chapter = questions.filter((question) => question.sourceId === "chapter-01");
@@ -192,6 +271,11 @@ describe("objective practice flow", () => {
       const current = ordered[index];
       await screen.findByText(current.stem);
       await answerCorrect(user, current);
+      await screen.findByText("回答正确");
+      expect(screen.getByText(current.analysis)).toBeVisible();
+      await user.click(
+        screen.getByRole("button", { name: index === ordered.length - 1 ? "查看结果" : "下一题" })
+      );
       if (index < ordered.length - 1) {
         await screen.findByText(`第 ${index + 2} / 10 题`);
       }
@@ -208,9 +292,7 @@ describe("objective practice flow", () => {
 
   it("restores an unfinished practice after remounting", async () => {
     const user = userEvent.setup();
-    const firstRender = render(
-      <App repository={repository} seedFactory={() => 123} autoAdvanceMs={2} />
-    );
+    const firstRender = render(<App repository={repository} seedFactory={() => 123} />);
     await enterObjective(user);
     await user.click(screen.getByRole("button", { name: "第一章 概述：随机10题" }));
     const chapter = questions.filter((question) => question.sourceId === "chapter-01");
@@ -218,10 +300,12 @@ describe("objective practice flow", () => {
     await screen.findByText(ordered[0].stem);
     const first = ordered[0];
     await answerCorrect(user, first);
+    await screen.findByText("回答正确");
+    await user.click(screen.getByRole("button", { name: "下一题" }));
     await screen.findByText("第 2 / 10 题");
     firstRender.unmount();
 
-    render(<App repository={repository} seedFactory={() => 999} autoAdvanceMs={2} />);
+    render(<App repository={repository} seedFactory={() => 999} />);
     await screen.findByRole("heading", { name: "继电保护刷题" });
     await user.click(screen.getByRole("button", { name: /继续上次练习/ }));
     await screen.findByText(ordered[1].stem);

@@ -1,0 +1,19 @@
+# item_id	chapter	PDF页码(从1开始)	小节	页面内容标题	经核对的直接证据
+q:midterm:single:1	chapter-01	2	第一章 概述	三类运行状态	不正常状态仅需报警
+q:midterm:single:3	chapter-02	197	2.4.3 经消弧线圈接地系统单相接地保护	消弧线圈补偿方式	欠补偿： IL ＜ ICΣ
+q:midterm:single:4	chapter-02	174	2.4.1 不接地系统单相接地故障特点	单相接地电压分析	定性分析——电压分析
+q:midterm:single:7	chapter-03	102	3.7.1 短路点过渡电阻对距离保护的影响	过渡电阻对测量阻抗的影响	一般情况使测量阻抗增大，保护范围减少
+q:midterm:single:7	chapter-03	105	3.7.1 短路点过渡电阻对距离保护的影响	过渡电阻影响程度	整定阻抗越小，保护受过渡电阻影响越大
+q:midterm:single:8	chapter-03	30	3.2.2 阻抗继电器的动作特性	方向圆特性阻抗继电器	方向圆特性的绝对值比较动作方程
+q:midterm:single:10	chapter-05	66	5.2.4 自动重合闸与继电保护的配合	重合闸后加速优点	使再次断开永久性故障的时间缩短
+q:midterm:judgment:16	chapter-03	62	3.4.1 距离保护整定计算	分支线路对整定阻抗的影响	助增分支将使保护感受阻抗增大，保护范围减小
+q:midterm:judgment:17	chapter-04	50	4.3 方向比较式纵联保护	纵联保护原理	将两端电气量进行比较，判断故障在区内还是在区外
+fill:midterm:11	chapter-02	2	2.1 继电器	继电特性及继电参数	继电参数
+fill:midterm:11	chapter-02	54	2.1.5 过电流保护	过电流保护返回系数的定义	再根据返回系数的定义式
+fill:midterm:12	chapter-02	159	2.3 中性点直接接地系统接地短路的零序电流保护	零序过电流保护整定	不平衡电流
+fill:midterm:12	chapter-02	180	2.4.1 不接地系统单相接地故障特点	不接地系统单相接地特点	方向为从母线流向线路
+fill:midterm:13	chapter-04	22	4.2.3 光纤通信	光纤通信的特点	通信容量大
+fill:midterm:14	chapter-05	15	5.1.4 自动重合闸分类	一次重合闸与多次重合闸	一次重合闸主要用于输电线路
+short:midterm:18	chapter-02	52	2.1.4 限时电流速断保护	过电流保护整定原则	电动机自起动时，应可靠返回
+short:midterm:18	chapter-02	53	2.1.5 过电流保护	过电流保护动作值整定	动作值整定
+short:midterm:19	chapter-02	62	2.1.6 阶段式电流保护的配合及应用	三段式电流保护各段特点	电流速断保护Ⅰ段保护

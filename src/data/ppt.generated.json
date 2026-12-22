@@ -1,0 +1,1741 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "chapter-01",
+      "title": "第一章",
+      "file": "第一章.pdf",
+      "sha256": "d37d592df2e619eac53dcc5dffa170615463cd825e751916402ea87ca66ce6e2",
+      "pageCount": 9
+    },
+    {
+      "id": "chapter-02",
+      "title": "第二章",
+      "file": "第二章.pdf",
+      "sha256": "d8c3e8249c9d420fed63ae016921e6970e478a9f94ca1e00d541077d4560dfc8",
+      "pageCount": 200
+    },
+    {
+      "id": "chapter-03",
+      "title": "第三章",
+      "file": "第三章.pdf",
+      "sha256": "4622ce1f47ea90393baa0c38a41441f5e728d8572ce272863b971c631870e6db",
+      "pageCount": 114
+    },
+    {
+      "id": "chapter-04",
+      "title": "第四章",
+      "file": "第四章.pdf",
+      "sha256": "1baba6c66074b4023234dccf540e8fdb19b41f1221fdb14507d1b0b7170b786a",
+      "pageCount": 101
+    },
+    {
+      "id": "chapter-05",
+      "title": "第五章",
+      "file": "第五章.pdf",
+      "sha256": "b9ffb4be2ac05475a686e3c67c3b55ef0835de1316e1ddb44b05a62ef7bade5c",
+      "pageCount": 67
+    }
+  ],
+  "referencesByItem": {
+    "q:chapter-01:single:4": [
+      {
+        "chapterId": "chapter-01",
+        "page": 4,
+        "section": "第一章 概述",
+        "slideTitle": "电力系统的组成",
+        "evidence": "继电保护是电力系统中极为重要的二次系统",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:single:9": [
+      {
+        "chapterId": "chapter-01",
+        "page": 7,
+        "section": "第一章 概述",
+        "slideTitle": "保护装置的组成",
+        "evidence": "一般继电保护装置由测量元件、逻辑元件和执行输出三部分组成",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:single:17": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "过电流保护",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:single:28": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "瓦斯保护",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:single:30": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "距离保护",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:single:40": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "寻找可测参量不同状态的",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:multiple:45": [
+      {
+        "chapterId": "chapter-01",
+        "page": 3,
+        "section": "第一章 概述",
+        "slideTitle": "四大要求",
+        "evidence": "选择性、速动性、灵敏性、可靠性",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:multiple:48": [
+      {
+        "chapterId": "chapter-01",
+        "page": 7,
+        "section": "第一章 概述",
+        "slideTitle": "保护装置的组成",
+        "evidence": "测量元件、逻辑元件和执行输出三部分",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:judgment:61": [
+      {
+        "chapterId": "chapter-01",
+        "page": 5,
+        "section": "第一章 概述",
+        "slideTitle": "电力系统的运行状态",
+        "evidence": "1、正常运行状态；2、不正常运行状态；3、故障状态",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:judgment:62": [
+      {
+        "chapterId": "chapter-01",
+        "page": 8,
+        "section": "第一章 概述",
+        "slideTitle": "保护四性",
+        "evidence": "保护的四个基本要求，既有联系，又有矛盾",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-01:judgment:80": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "非电气量",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "short:chapter-01:94": [
+      {
+        "chapterId": "chapter-01",
+        "page": 8,
+        "section": "第一章 概述",
+        "slideTitle": "保护四性",
+        "evidence": "保护的四个基本要求，既有联系，又有矛盾",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "short:chapter-01:96": [
+      {
+        "chapterId": "chapter-01",
+        "page": 5,
+        "section": "第一章 概述",
+        "slideTitle": "电力系统的运行状态",
+        "evidence": "根据对电力系统正常运行的等式和不等式约束条件的满足情况",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "short:chapter-01:97": [
+      {
+        "chapterId": "chapter-01",
+        "page": 6,
+        "section": "第一章 概述",
+        "slideTitle": "常见保护类型",
+        "evidence": "过电流保护 低电压保护 距离保护",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:chapter-02:single:1": [
+      {
+        "chapterId": "chapter-02",
+        "page": 114,
+        "section": "2.2.2 方向电流保护整定分析",
+        "slideTitle": "分支系数与限时电流速断配合",
+        "evidence": "引入分支系数定义",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:2": [
+      {
+        "chapterId": "chapter-02",
+        "page": 97,
+        "section": "2.2 方向性电流保护",
+        "slideTitle": "解决办法",
+        "evidence": "限定动作条件：正方向故障，且满足电流动作条件",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:3": [
+      {
+        "chapterId": "chapter-02",
+        "page": 199,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "过补偿系统故障线路零序电流方向",
+        "evidence": "在故障线路上过补偿",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:4": [
+      {
+        "chapterId": "chapter-02",
+        "page": 170,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电流保护评价",
+        "evidence": "方向性零序保护没有电压死区",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:5": [
+      {
+        "chapterId": "chapter-02",
+        "page": 179,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "故障线路零序电流",
+        "evidence": "零序电流为全系统非故障元件对地电容电流之总和",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:6": [
+      {
+        "chapterId": "chapter-02",
+        "page": 85,
+        "section": "2.1.8 电流保护的接线",
+        "slideTitle": "两种接线方式的应用",
+        "evidence": "所有线路上将保护装置安装在相同的两相上",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:7": [
+      {
+        "chapterId": "chapter-02",
+        "page": 46,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "限时电流速断整定小结",
+        "evidence": "比相邻线路速断保护动作时限高",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:9": [
+      {
+        "chapterId": "chapter-02",
+        "page": 152,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电压滤过器",
+        "evidence": "零序电压滤过器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:10": [
+      {
+        "chapterId": "chapter-02",
+        "page": 194,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈补偿电容电流",
+        "evidence": "抵消短路点的电容电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:11": [
+      {
+        "chapterId": "chapter-02",
+        "page": 129,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向元件的电压死区",
+        "evidence": "电压死区",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:13": [
+      {
+        "chapterId": "chapter-02",
+        "page": 43,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "灵敏度不足时的配合调整",
+        "evidence": "应降低定值",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:15": [
+      {
+        "chapterId": "chapter-02",
+        "page": 53,
+        "section": "2.1.5 过电流保护",
+        "slideTitle": "过电流保护动作值整定",
+        "evidence": "动作值整定",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:16": [
+      {
+        "chapterId": "chapter-02",
+        "page": 159,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序过电流保护整定",
+        "evidence": "不平衡电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:17": [
+      {
+        "chapterId": "chapter-02",
+        "page": 124,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "方向元件判别原理",
+        "evidence": "判别电压、电流之间的相角或短路功率的方向",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:19": [
+      {
+        "chapterId": "chapter-02",
+        "page": 180,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "不接地系统单相接地特点",
+        "evidence": "全系统都会出现零序电压",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:20": [
+      {
+        "chapterId": "chapter-02",
+        "page": 130,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向继电器90度接线",
+        "evidence": "对A相继电器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:21": [
+      {
+        "chapterId": "chapter-02",
+        "page": 174,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "单相接地电压分析",
+        "evidence": "故障点零序电压为",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:22": [
+      {
+        "chapterId": "chapter-02",
+        "page": 145,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "单相接地故障特征",
+        "evidence": "系统正常运行时，电网中仅存在正序分量电流电压和较小的负序分量",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:23": [
+      {
+        "chapterId": "chapter-02",
+        "page": 11,
+        "section": "2.1.2 单侧电源相间短路",
+        "slideTitle": "流过保护装置的电流极值",
+        "evidence": "最小短路电流——两相短路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:24": [
+      {
+        "chapterId": "chapter-02",
+        "page": 52,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "过电流保护整定原则",
+        "evidence": "电动机自起动时，应可靠返回",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:25": [
+      {
+        "chapterId": "chapter-02",
+        "page": 26,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断动作时限与保护范围",
+        "evidence": "电流速断保护不可能保护线路的全长",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:26": [
+      {
+        "chapterId": "chapter-02",
+        "page": 100,
+        "section": "2.2.1 方向性电流保护基本原理",
+        "slideTitle": "方向电流保护装置构成",
+        "evidence": "方向元件和电流元件必须都动作以后才能去起动时间元件",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:27": [
+      {
+        "chapterId": "chapter-02",
+        "page": 200,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈接地系统单相接地保护",
+        "evidence": "利用单相接地故障瞬间过渡过程的首半波构成保护",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:28": [
+      {
+        "chapterId": "chapter-02",
+        "page": 10,
+        "section": "2.1.2 单侧电源相间短路",
+        "slideTitle": "短路电流随故障位置变化曲线",
+        "evidence": "短路电流随故障点位置变化的曲线",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:29": [
+      {
+        "chapterId": "chapter-02",
+        "page": 133,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "90度接线极性说明",
+        "evidence": "正方向短路时拒绝动作，而反方向短路时误动作",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:30": [
+      {
+        "chapterId": "chapter-02",
+        "page": 2,
+        "section": "2.1 继电器",
+        "slideTitle": "继电特性及继电参数",
+        "evidence": "继电参数",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:31": [
+      {
+        "chapterId": "chapter-02",
+        "page": 72,
+        "section": "2.1.6 阶段式电流保护的配合及应用",
+        "slideTitle": "电源侧线路保护配置",
+        "evidence": "越靠近电源端，过电流保护的动作时限就越长",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:32": [
+      {
+        "chapterId": "chapter-02",
+        "page": 185,
+        "section": "2.4.2 不接地系统单相接地保护",
+        "slideTitle": "零序电压保护",
+        "evidence": "只能监测出接地故障，不能判别接地线路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:33": [
+      {
+        "chapterId": "chapter-02",
+        "page": 31,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断保护评价",
+        "evidence": "最小运行方式下两相短路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:34": [
+      {
+        "chapterId": "chapter-02",
+        "page": 122,
+        "section": "2.2.2 方向电流保护整定分析",
+        "slideTitle": "分支系数特点总结",
+        "evidence": "仅有助增电源时",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:35": [
+      {
+        "chapterId": "chapter-02",
+        "page": 23,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断动作电流确定原则",
+        "evidence": "末端故障时可能的最大短路电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:36": [
+      {
+        "chapterId": "chapter-02",
+        "page": 100,
+        "section": "2.2.1 方向性电流保护基本原理",
+        "slideTitle": "方向电流保护装置构成",
+        "evidence": "方向元件和电流元件必须都动作以后才能去起动时间元件",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:38": [
+      {
+        "chapterId": "chapter-02",
+        "page": 158,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电流通路与时限",
+        "evidence": "零序电流只在接地故障点与变压器接地中性点之间的一部分电网中流通",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:39": [
+      {
+        "chapterId": "chapter-02",
+        "page": 76,
+        "section": "2.1.8 电流保护的接线",
+        "slideTitle": "接线方式性能比较",
+        "evidence": "两种接线方式均能正确反应这些故障",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:single:40": [
+      {
+        "chapterId": "chapter-02",
+        "page": 197,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈补偿方式",
+        "evidence": "过补偿： IL ＞ ICΣ",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:1": [
+      {
+        "chapterId": "chapter-02",
+        "page": 87,
+        "section": "2.1.8 电流保护的接线",
+        "slideTitle": "展开图绘制原则",
+        "evidence": "每个继电器的线圈和触点根据实际动作的情况分别画在图中不同位置上",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:2": [
+      {
+        "chapterId": "chapter-02",
+        "page": 200,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "暂态量选线方法",
+        "evidence": "利用单相接地故障瞬间过渡过程的首半波构成保护",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:3": [
+      {
+        "chapterId": "chapter-02",
+        "page": 130,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向继电器90度接线",
+        "evidence": "对A相继电器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:6": [
+      {
+        "chapterId": "chapter-02",
+        "page": 58,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "过电流保护灵敏度校验",
+        "evidence": "近后备校验",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:7": [
+      {
+        "chapterId": "chapter-02",
+        "page": 78,
+        "section": "2.1.8 电流保护的接线",
+        "slideTitle": "两相星形接线对接地短路的反应",
+        "evidence": "两相星形接线不能反应B相接地短路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:8": [
+      {
+        "chapterId": "chapter-02",
+        "page": 32,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断保护评价",
+        "evidence": "在运行方式变化较大、短线路的情况下",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:11": [
+      {
+        "chapterId": "chapter-02",
+        "page": 43,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "降低定值后的重新校验",
+        "evidence": "重新校验灵敏度",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:12": [
+      {
+        "chapterId": "chapter-02",
+        "page": 174,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "单相金属性接地电压",
+        "evidence": "定性分析——电压分析",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:13": [
+      {
+        "chapterId": "chapter-02",
+        "page": 159,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "高过渡电阻对接地保护影响",
+        "evidence": "此时通过保护装置的零序电流很小",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:14": [
+      {
+        "chapterId": "chapter-02",
+        "page": 154,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电流速断整定原则",
+        "evidence": "单相重合闸起动时",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:15": [
+      {
+        "chapterId": "chapter-02",
+        "page": 1,
+        "section": "2.1 继电器",
+        "slideTitle": "继电特性",
+        "evidence": "当其输入量达到一定值时，能使其输出的被控制量发生预计的状态变化",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:16": [
+      {
+        "chapterId": "chapter-02",
+        "page": 158,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电流通路",
+        "evidence": "三角形接线形式不会传递零序电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:17": [
+      {
+        "chapterId": "chapter-02",
+        "page": 33,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "线路变压器组接线特例",
+        "evidence": "电流速断保护可以保护线路的全长",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:18": [
+      {
+        "chapterId": "chapter-02",
+        "page": 100,
+        "section": "2.2.1 方向性电流保护基本原理",
+        "slideTitle": "方向电流保护装置构成",
+        "evidence": "方向元件和电流元件必须都动作以后才能去起动时间元件",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:19": [
+      {
+        "chapterId": "chapter-02",
+        "page": 143,
+        "section": "2.2.4 方向性电流保护特点及应用",
+        "slideTitle": "不需要方向元件的条件",
+        "evidence": "双侧网路电流保护不需要加装方向元件的情况",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:23": [
+      {
+        "chapterId": "chapter-02",
+        "page": 52,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "过电流保护整定原则",
+        "evidence": "电动机自起动时，应可靠返回",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:24": [
+      {
+        "chapterId": "chapter-02",
+        "page": 23,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断整定原则",
+        "evidence": "最大运行方式下线路末端发生三相金属性短路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:25": [
+      {
+        "chapterId": "chapter-02",
+        "page": 122,
+        "section": "2.2.2 方向电流保护整定分析",
+        "slideTitle": "分支系数特点总结",
+        "evidence": "仅有助增电源时",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:26": [
+      {
+        "chapterId": "chapter-02",
+        "page": 130,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "90度接线含义",
+        "evidence": "系统三相对称且cosφ=1时",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:27": [
+      {
+        "chapterId": "chapter-02",
+        "page": 154,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "三相不同期合闸对零序保护影响",
+        "evidence": "保护装置的动作时间大于断路器三相不同期合闸的时间",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-02:judgment:28": [
+      {
+        "chapterId": "chapter-02",
+        "page": 197,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈补偿方式",
+        "evidence": "串联谐振条件，产生谐振过电压；不允许",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:1": [
+      {
+        "chapterId": "chapter-02",
+        "page": 197,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "过补偿度",
+        "evidence": "过补偿度 P",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:2": [
+      {
+        "chapterId": "chapter-02",
+        "page": 52,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "过电流保护整定原则",
+        "evidence": "电动机自起动",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:3": [
+      {
+        "chapterId": "chapter-02",
+        "page": 53,
+        "section": "2.1.5 过电流保护",
+        "slideTitle": "过电流保护动作值整定",
+        "evidence": "动作值整定",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:4": [
+      {
+        "chapterId": "chapter-02",
+        "page": 72,
+        "section": "2.1.6 阶段式电流保护的配合及应用",
+        "slideTitle": "电源侧线路保护配置",
+        "evidence": "越靠近电源端，过电流保护的动作时限就越长",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:5": [
+      {
+        "chapterId": "chapter-02",
+        "page": 2,
+        "section": "2.1 继电器",
+        "slideTitle": "继电特性及继电参数",
+        "evidence": "继电参数",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:7": [
+      {
+        "chapterId": "chapter-02",
+        "page": 130,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向继电器90度接线",
+        "evidence": "对A相继电器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:8": [
+      {
+        "chapterId": "chapter-02",
+        "page": 174,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "单相接地电压分析",
+        "evidence": "定性分析——电压分析",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:9": [
+      {
+        "chapterId": "chapter-02",
+        "page": 41,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "限时电流速断灵敏度校验",
+        "evidence": "灵敏度校验",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:10": [
+      {
+        "chapterId": "chapter-02",
+        "page": 23,
+        "section": "2.1.3 电流速断保护",
+        "slideTitle": "电流速断整定原则",
+        "evidence": "末端故障时可能的最大短路电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:11": [
+      {
+        "chapterId": "chapter-02",
+        "page": 130,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向继电器90度接线",
+        "evidence": "对A相继电器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:12": [
+      {
+        "chapterId": "chapter-02",
+        "page": 122,
+        "section": "2.2.2 方向电流保护整定分析",
+        "slideTitle": "分支系数特点总结",
+        "evidence": "仅有助增电源时",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:13": [
+      {
+        "chapterId": "chapter-02",
+        "page": 159,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序过电流保护整定",
+        "evidence": "不平衡电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:14": [
+      {
+        "chapterId": "chapter-02",
+        "page": 193,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈实质",
+        "evidence": "消弧线圈实质是一个线性电感",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:15": [
+      {
+        "chapterId": "chapter-02",
+        "page": 62,
+        "section": "2.1.6 阶段式电流保护的配合及应用",
+        "slideTitle": "三段式电流保护",
+        "evidence": "电流速断保护Ⅰ段保护",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:16": [
+      {
+        "chapterId": "chapter-02",
+        "page": 185,
+        "section": "2.4.2 不接地系统单相接地保护",
+        "slideTitle": "零序电压保护",
+        "evidence": "只能监测出接地故障，不能判别接地线路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:17": [
+      {
+        "chapterId": "chapter-02",
+        "page": 145,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "单相接地故障特征",
+        "evidence": "系统正常运行时，电网中仅存在正序分量电流电压和较小的负序分量",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:18": [
+      {
+        "chapterId": "chapter-02",
+        "page": 2,
+        "section": "2.1 继电器",
+        "slideTitle": "继电特性及继电参数",
+        "evidence": "继电参数",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:19": [
+      {
+        "chapterId": "chapter-02",
+        "page": 129,
+        "section": "2.2.3 功率方向元件",
+        "slideTitle": "功率方向元件的电压死区",
+        "evidence": "电压死区",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:20": [
+      {
+        "chapterId": "chapter-02",
+        "page": 8,
+        "section": "2.1.2 单侧电源相间短路",
+        "slideTitle": "短路电流通用表达式",
+        "evidence": "1，三相短路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:21": [
+      {
+        "chapterId": "chapter-02",
+        "page": 9,
+        "section": "2.1.2 单侧电源相间短路",
+        "slideTitle": "最大与最小运行方式",
+        "evidence": "最大运行方式——系统容量最大",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:24": [
+      {
+        "chapterId": "chapter-02",
+        "page": 152,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序电压滤过器",
+        "evidence": "零序电压滤过器",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:chapter-02:25": [
+      {
+        "chapterId": "chapter-02",
+        "page": 85,
+        "section": "2.1.8 电流保护的接线",
+        "slideTitle": "两种接线方式的应用",
+        "evidence": "一般A，C相上",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:chapter-04:single:1": [
+      {
+        "chapterId": "chapter-04",
+        "page": 50,
+        "section": "4.3 方向比较式纵联保护",
+        "slideTitle": "纵联保护原理",
+        "evidence": "判断故障在区内还是在区外",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:2": [
+      {
+        "chapterId": "chapter-04",
+        "page": 44,
+        "section": "4.2.4 电力线载波通信",
+        "slideTitle": "允许信号",
+        "evidence": "保护动作同时收到对侧发来的允许信号",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:3": [
+      {
+        "chapterId": "chapter-04",
+        "page": 54,
+        "section": "4.3.2 闭锁式方向纵联保护",
+        "slideTitle": "闭锁式基本原理",
+        "evidence": "区外故障时，短路功率为负的一端发闭锁信号",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:4": [
+      {
+        "chapterId": "chapter-04",
+        "page": 27,
+        "section": "4.2.4 电力线载波通信",
+        "slideTitle": "高频通道的构成：阻波器",
+        "evidence": "图中标注“阻波器：并联谐振回路，谐振频率为载波频率，通工频，阻高频”",
+        "visual": true,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:5": [
+      {
+        "chapterId": "chapter-04",
+        "page": 28,
+        "section": "4.2.4 电力线载波通信",
+        "slideTitle": "高频通道的构成：结合电容器",
+        "evidence": "图中标注“结合电容器：电容量很小，对工频呈高阻；对高频呈低阻”，通高频、阻工频",
+        "visual": true,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:6": [
+      {
+        "chapterId": "chapter-04",
+        "page": 85,
+        "section": "4.4.1 纵联电流差动保护原理",
+        "slideTitle": "带制动特性的纵联电流差动保护",
+        "evidence": "带制动特性的纵联电流差动保护",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:7": [
+      {
+        "chapterId": "chapter-04",
+        "page": 90,
+        "section": "4.4.1 纵联电流差动保护原理",
+        "slideTitle": "电流差动保护特点",
+        "evidence": "不受系统振荡的影响",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:single:8": [
+      {
+        "chapterId": "chapter-04",
+        "page": 69,
+        "section": "4.3.2 闭锁式方向纵联保护",
+        "slideTitle": "保护特点评价",
+        "evidence": "只能做本线路的主保护，无法做远后备保护",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:judgment:14": [
+      {
+        "chapterId": "chapter-04",
+        "page": 50,
+        "section": "4.3 方向比较式纵联保护",
+        "slideTitle": "纵联保护原理",
+        "evidence": "将两端电气量进行比较，判断故障在区内还是在区外",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:judgment:15": [
+      {
+        "chapterId": "chapter-04",
+        "page": 44,
+        "section": "4.2.4 电力线载波通信",
+        "slideTitle": "允许信号",
+        "evidence": "保护动作同时收到对侧发来的允许信号",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:judgment:16": [
+      {
+        "chapterId": "chapter-04",
+        "page": 69,
+        "section": "4.3.2 闭锁式方向纵联保护",
+        "slideTitle": "保护特点评价",
+        "evidence": "无法做远后备保护",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:judgment:17": [
+      {
+        "chapterId": "chapter-04",
+        "page": 54,
+        "section": "4.3.2 闭锁式方向纵联保护",
+        "slideTitle": "闭锁式基本原理",
+        "evidence": "区外故障时，短路功率为负的一端发闭锁信号",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-04:judgment:18": [
+      {
+        "chapterId": "chapter-04",
+        "page": 15,
+        "section": "4.2.1 导引线通信",
+        "slideTitle": "导引线通信",
+        "evidence": "适合于短线路保护和设备保护",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:chapter-04:9": [
+      {
+        "chapterId": "chapter-04",
+        "page": 14,
+        "section": "4.2 纵联保护两侧信息量的交换",
+        "slideTitle": "通信方式概览",
+        "evidence": "导引线通信",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:chapter-04:10": [
+      {
+        "chapterId": "chapter-04",
+        "page": 2,
+        "section": "4.1.2 两侧电气量的故障特征量",
+        "slideTitle": "纵联保护基本构成",
+        "evidence": "利用线路两端电气量",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:chapter-04:11": [
+      {
+        "chapterId": "chapter-04",
+        "page": 54,
+        "section": "4.3.2 闭锁式方向纵联保护",
+        "slideTitle": "闭锁式基本原理",
+        "evidence": "区外故障时，短路功率为负的一端发闭锁信号",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:chapter-04:12": [
+      {
+        "chapterId": "chapter-04",
+        "page": 29,
+        "section": "4.2.4 电力线载波通信",
+        "slideTitle": "高频通道的构成：连接滤波器",
+        "evidence": "图中标注“连接滤波器：与结合电容器组成滤波器，通高频，阻工频”",
+        "visual": true,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "q:chapter-05:single:1": [
+      {
+        "chapterId": "chapter-05",
+        "page": 66,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸后加速优点",
+        "evidence": "使再次断开永久性故障的时间缩短",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:2": [
+      {
+        "chapterId": "chapter-05",
+        "page": 63,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸前加速优点",
+        "evidence": "只需装设一套重合闸装置，简单、经济",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:3": [
+      {
+        "chapterId": "chapter-05",
+        "page": 58,
+        "section": "5.2.3 自动重合闸时限的整定",
+        "slideTitle": "双侧电源三相重合闸最小时间",
+        "evidence": "线路两侧继电保护以不同时限切除故障的可能性",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:5": [
+      {
+        "chapterId": "chapter-05",
+        "page": 40,
+        "section": "5.2.1 三相一次自动重合闸基本原理",
+        "slideTitle": "手动合闸不成功",
+        "evidence": "手动合闸，由于故障存在，保护跳闸 不会二次合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:6": [
+      {
+        "chapterId": "chapter-05",
+        "page": 18,
+        "section": "5.1.4 自动重合闸分类",
+        "slideTitle": "综合重合闸",
+        "evidence": "综合重合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:7": [
+      {
+        "chapterId": "chapter-05",
+        "page": 54,
+        "section": "5.2.2 双侧电源线路的三相一次自动重合闸",
+        "slideTitle": "同步检定和无电压检定",
+        "evidence": "一侧投入无电压检定和同步检定",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:single:8": [
+      {
+        "chapterId": "chapter-05",
+        "page": 23,
+        "section": "5.2.1 三相一次自动重合闸基本原理",
+        "slideTitle": "三相一次重合闸定义",
+        "evidence": "如果重合不成功则不再进行二次重合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:judgment:14": [
+      {
+        "chapterId": "chapter-05",
+        "page": 40,
+        "section": "5.2.1 三相一次自动重合闸基本原理",
+        "slideTitle": "手动合闸不成功",
+        "evidence": "不会二次合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:judgment:15": [
+      {
+        "chapterId": "chapter-05",
+        "page": 66,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸后加速优点",
+        "evidence": "第一次跳闸是有选择性的，不会扩大停电范围",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:chapter-05:judgment:16": [
+      {
+        "chapterId": "chapter-05",
+        "page": 62,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸前加速",
+        "evidence": "第一次切除故障快速、无选择性",
+        "visual": false,
+        "chapterTitle": "第五章"
+      },
+      {
+        "chapterId": "chapter-05",
+        "page": 67,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "后加速应用范围",
+        "evidence": "重合闸后加速方式广泛应用于110kV及以上电网中",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "fill:chapter-05:9": [
+      {
+        "chapterId": "chapter-05",
+        "page": 16,
+        "section": "5.1.4 自动重合闸分类",
+        "slideTitle": "单相重合闸",
+        "evidence": "单相重合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "fill:chapter-05:10": [
+      {
+        "chapterId": "chapter-05",
+        "page": 65,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸后加速",
+        "evidence": "一次切除故障有选择性",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "fill:chapter-05:11": [
+      {
+        "chapterId": "chapter-05",
+        "page": 3,
+        "section": "1.2 自动重合闸的作用",
+        "slideTitle": "瞬时性故障",
+        "evidence": "故障切除后，直接合闸即可恢复供电",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "fill:chapter-05:12": [
+      {
+        "chapterId": "chapter-05",
+        "page": 43,
+        "section": "5.2.2 双侧电源线路的三相一次自动重合闸",
+        "slideTitle": "双侧电源重合闸时间配合",
+        "evidence": "两侧的保护可能以不同的时限动作于跳闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "fill:chapter-05:13": [
+      {
+        "chapterId": "chapter-05",
+        "page": 8,
+        "section": "1.3 自动重合闸的基本要求",
+        "slideTitle": "保护或其他原因跳闸时应可靠合闸",
+        "evidence": "由继电保护或其他原因跳闸时应能可靠合闸",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:midterm:single:1": [
+      {
+        "chapterId": "chapter-01",
+        "page": 2,
+        "section": "第一章 概述",
+        "slideTitle": "三类运行状态",
+        "evidence": "不正常状态仅需报警",
+        "visual": false,
+        "chapterTitle": "第一章"
+      }
+    ],
+    "q:midterm:single:3": [
+      {
+        "chapterId": "chapter-02",
+        "page": 197,
+        "section": "2.4.3 经消弧线圈接地系统单相接地保护",
+        "slideTitle": "消弧线圈补偿方式",
+        "evidence": "欠补偿： IL ＜ ICΣ",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:midterm:single:4": [
+      {
+        "chapterId": "chapter-02",
+        "page": 174,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "单相接地电压分析",
+        "evidence": "定性分析——电压分析",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "q:midterm:single:7": [
+      {
+        "chapterId": "chapter-03",
+        "page": 102,
+        "section": "3.7.1 短路点过渡电阻对距离保护的影响",
+        "slideTitle": "过渡电阻对测量阻抗的影响",
+        "evidence": "一般情况使测量阻抗增大，保护范围减少",
+        "visual": false,
+        "chapterTitle": "第三章"
+      },
+      {
+        "chapterId": "chapter-03",
+        "page": 105,
+        "section": "3.7.1 短路点过渡电阻对距离保护的影响",
+        "slideTitle": "过渡电阻影响程度",
+        "evidence": "整定阻抗越小，保护受过渡电阻影响越大",
+        "visual": false,
+        "chapterTitle": "第三章"
+      }
+    ],
+    "q:midterm:single:8": [
+      {
+        "chapterId": "chapter-03",
+        "page": 30,
+        "section": "3.2.2 阻抗继电器的动作特性",
+        "slideTitle": "方向圆特性阻抗继电器",
+        "evidence": "方向圆特性的绝对值比较动作方程",
+        "visual": false,
+        "chapterTitle": "第三章"
+      }
+    ],
+    "q:midterm:single:10": [
+      {
+        "chapterId": "chapter-05",
+        "page": 66,
+        "section": "5.2.4 自动重合闸与继电保护的配合",
+        "slideTitle": "重合闸后加速优点",
+        "evidence": "使再次断开永久性故障的时间缩短",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "q:midterm:judgment:16": [
+      {
+        "chapterId": "chapter-03",
+        "page": 62,
+        "section": "3.4.1 距离保护整定计算",
+        "slideTitle": "分支线路对整定阻抗的影响",
+        "evidence": "助增分支将使保护感受阻抗增大，保护范围减小",
+        "visual": false,
+        "chapterTitle": "第三章"
+      }
+    ],
+    "q:midterm:judgment:17": [
+      {
+        "chapterId": "chapter-04",
+        "page": 50,
+        "section": "4.3 方向比较式纵联保护",
+        "slideTitle": "纵联保护原理",
+        "evidence": "将两端电气量进行比较，判断故障在区内还是在区外",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:midterm:11": [
+      {
+        "chapterId": "chapter-02",
+        "page": 2,
+        "section": "2.1 继电器",
+        "slideTitle": "继电特性及继电参数",
+        "evidence": "继电参数",
+        "visual": false,
+        "chapterTitle": "第二章"
+      },
+      {
+        "chapterId": "chapter-02",
+        "page": 54,
+        "section": "2.1.5 过电流保护",
+        "slideTitle": "过电流保护返回系数的定义",
+        "evidence": "再根据返回系数的定义式",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:midterm:12": [
+      {
+        "chapterId": "chapter-02",
+        "page": 159,
+        "section": "2.3 中性点直接接地系统接地短路的零序电流保护",
+        "slideTitle": "零序过电流保护整定",
+        "evidence": "不平衡电流",
+        "visual": false,
+        "chapterTitle": "第二章"
+      },
+      {
+        "chapterId": "chapter-02",
+        "page": 180,
+        "section": "2.4.1 不接地系统单相接地故障特点",
+        "slideTitle": "不接地系统单相接地特点",
+        "evidence": "方向为从母线流向线路",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "fill:midterm:13": [
+      {
+        "chapterId": "chapter-04",
+        "page": 22,
+        "section": "4.2.3 光纤通信",
+        "slideTitle": "光纤通信的特点",
+        "evidence": "通信容量大",
+        "visual": false,
+        "chapterTitle": "第四章"
+      }
+    ],
+    "fill:midterm:14": [
+      {
+        "chapterId": "chapter-05",
+        "page": 15,
+        "section": "5.1.4 自动重合闸分类",
+        "slideTitle": "一次重合闸与多次重合闸",
+        "evidence": "一次重合闸主要用于输电线路",
+        "visual": false,
+        "chapterTitle": "第五章"
+      }
+    ],
+    "short:midterm:18": [
+      {
+        "chapterId": "chapter-02",
+        "page": 52,
+        "section": "2.1.4 限时电流速断保护",
+        "slideTitle": "过电流保护整定原则",
+        "evidence": "电动机自起动时，应可靠返回",
+        "visual": false,
+        "chapterTitle": "第二章"
+      },
+      {
+        "chapterId": "chapter-02",
+        "page": 53,
+        "section": "2.1.5 过电流保护",
+        "slideTitle": "过电流保护动作值整定",
+        "evidence": "动作值整定",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ],
+    "short:midterm:19": [
+      {
+        "chapterId": "chapter-02",
+        "page": 62,
+        "section": "2.1.6 阶段式电流保护的配合及应用",
+        "slideTitle": "三段式电流保护各段特点",
+        "evidence": "电流速断保护Ⅰ段保护",
+        "visual": false,
+        "chapterTitle": "第二章"
+      }
+    ]
+  },
+  "coverage": {
+    "total": 250,
+    "mapped": 138,
+    "unmapped": 112,
+    "byModule": {
+      "objective": {
+        "mapped": 98,
+        "total": 189,
+        "unmapped": 91
+      },
+      "fill": {
+        "mapped": 35,
+        "total": 39,
+        "unmapped": 4
+      },
+      "short": {
+        "mapped": 5,
+        "total": 22,
+        "unmapped": 17
+      }
+    },
+    "unmappedIds": [
+      "fill:chapter-02:22",
+      "fill:chapter-02:23",
+      "fill:chapter-02:6",
+      "fill:chapter-04:13",
+      "q:chapter-01:judgment:51",
+      "q:chapter-01:judgment:52",
+      "q:chapter-01:judgment:53",
+      "q:chapter-01:judgment:54",
+      "q:chapter-01:judgment:55",
+      "q:chapter-01:judgment:56",
+      "q:chapter-01:judgment:57",
+      "q:chapter-01:judgment:58",
+      "q:chapter-01:judgment:59",
+      "q:chapter-01:judgment:60",
+      "q:chapter-01:judgment:63",
+      "q:chapter-01:judgment:64",
+      "q:chapter-01:judgment:65",
+      "q:chapter-01:judgment:66",
+      "q:chapter-01:judgment:67",
+      "q:chapter-01:judgment:68",
+      "q:chapter-01:judgment:69",
+      "q:chapter-01:judgment:70",
+      "q:chapter-01:judgment:71",
+      "q:chapter-01:judgment:72",
+      "q:chapter-01:judgment:73",
+      "q:chapter-01:judgment:74",
+      "q:chapter-01:judgment:75",
+      "q:chapter-01:judgment:76",
+      "q:chapter-01:judgment:77",
+      "q:chapter-01:judgment:78",
+      "q:chapter-01:judgment:79",
+      "q:chapter-01:multiple:41",
+      "q:chapter-01:multiple:42",
+      "q:chapter-01:multiple:43",
+      "q:chapter-01:multiple:44",
+      "q:chapter-01:multiple:46",
+      "q:chapter-01:multiple:47",
+      "q:chapter-01:multiple:49",
+      "q:chapter-01:multiple:50",
+      "q:chapter-01:single:1",
+      "q:chapter-01:single:10",
+      "q:chapter-01:single:11",
+      "q:chapter-01:single:12",
+      "q:chapter-01:single:13",
+      "q:chapter-01:single:14",
+      "q:chapter-01:single:15",
+      "q:chapter-01:single:16",
+      "q:chapter-01:single:18",
+      "q:chapter-01:single:19",
+      "q:chapter-01:single:2",
+      "q:chapter-01:single:20",
+      "q:chapter-01:single:21",
+      "q:chapter-01:single:22",
+      "q:chapter-01:single:23",
+      "q:chapter-01:single:24",
+      "q:chapter-01:single:25",
+      "q:chapter-01:single:26",
+      "q:chapter-01:single:27",
+      "q:chapter-01:single:29",
+      "q:chapter-01:single:3",
+      "q:chapter-01:single:31",
+      "q:chapter-01:single:32",
+      "q:chapter-01:single:33",
+      "q:chapter-01:single:34",
+      "q:chapter-01:single:35",
+      "q:chapter-01:single:36",
+      "q:chapter-01:single:37",
+      "q:chapter-01:single:38",
+      "q:chapter-01:single:39",
+      "q:chapter-01:single:5",
+      "q:chapter-01:single:6",
+      "q:chapter-01:single:7",
+      "q:chapter-01:single:8",
+      "q:chapter-02:judgment:10",
+      "q:chapter-02:judgment:20",
+      "q:chapter-02:judgment:21",
+      "q:chapter-02:judgment:22",
+      "q:chapter-02:judgment:29",
+      "q:chapter-02:judgment:30",
+      "q:chapter-02:judgment:4",
+      "q:chapter-02:judgment:5",
+      "q:chapter-02:judgment:9",
+      "q:chapter-02:single:12",
+      "q:chapter-02:single:14",
+      "q:chapter-02:single:18",
+      "q:chapter-02:single:37",
+      "q:chapter-02:single:8",
+      "q:chapter-05:judgment:17",
+      "q:chapter-05:judgment:18",
+      "q:chapter-05:single:4",
+      "q:midterm:judgment:15",
+      "q:midterm:single:2",
+      "q:midterm:single:5",
+      "q:midterm:single:6",
+      "q:midterm:single:9",
+      "short:chapter-01:100",
+      "short:chapter-01:81",
+      "short:chapter-01:82",
+      "short:chapter-01:83",
+      "short:chapter-01:84",
+      "short:chapter-01:85",
+      "short:chapter-01:86",
+      "short:chapter-01:87",
+      "short:chapter-01:88",
+      "short:chapter-01:89",
+      "short:chapter-01:90",
+      "short:chapter-01:91",
+      "short:chapter-01:92",
+      "short:chapter-01:93",
+      "short:chapter-01:95",
+      "short:chapter-01:98",
+      "short:chapter-01:99"
+    ]
+  }
+}

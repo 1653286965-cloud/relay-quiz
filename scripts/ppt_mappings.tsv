@@ -1,0 +1,15 @@
+# item_id	chapter	PDF页码(从1开始)	小节	页面内容标题	经核对的直接证据
+q:chapter-01:single:4	chapter-01	4	第一章 概述	电力系统的组成	继电保护是电力系统中极为重要的二次系统
+q:chapter-01:single:9	chapter-01	7	第一章 概述	保护装置的组成	一般继电保护装置由测量元件、逻辑元件和执行输出三部分组成
+q:chapter-01:single:17	chapter-01	6	第一章 概述	常见保护类型	过电流保护
+q:chapter-01:single:28	chapter-01	6	第一章 概述	常见保护类型	瓦斯保护
+q:chapter-01:single:30	chapter-01	6	第一章 概述	常见保护类型	距离保护
+q:chapter-01:single:40	chapter-01	6	第一章 概述	常见保护类型	寻找可测参量不同状态的
+q:chapter-01:multiple:45	chapter-01	3	第一章 概述	四大要求	选择性、速动性、灵敏性、可靠性
+q:chapter-01:multiple:48	chapter-01	7	第一章 概述	保护装置的组成	测量元件、逻辑元件和执行输出三部分
+q:chapter-01:judgment:61	chapter-01	5	第一章 概述	电力系统的运行状态	1、正常运行状态；2、不正常运行状态；3、故障状态
+q:chapter-01:judgment:62	chapter-01	8	第一章 概述	保护四性	保护的四个基本要求，既有联系，又有矛盾
+q:chapter-01:judgment:80	chapter-01	6	第一章 概述	常见保护类型	非电气量
+short:chapter-01:94	chapter-01	8	第一章 概述	保护四性	保护的四个基本要求，既有联系，又有矛盾
+short:chapter-01:96	chapter-01	5	第一章 概述	电力系统的运行状态	根据对电力系统正常运行的等式和不等式约束条件的满足情况
+short:chapter-01:97	chapter-01	6	第一章 概述	常见保护类型	过电流保护 低电压保护 距离保护
