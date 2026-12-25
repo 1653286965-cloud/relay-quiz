@@ -48,6 +48,8 @@ describe("home and study modules", () => {
     expect(screen.getByRole("button", { name: /进入填空题识记/ })).toHaveTextContent("39");
     expect(screen.getByRole("button", { name: /进入简答题背诵/ })).toHaveTextContent("32");
     expect(screen.getByText("106 单选 · 10 多选 · 73 判断")).toBeInTheDocument();
+    expect(screen.getByText("老师标准答案直接可见 · 核心答案高亮")).toBeInTheDocument();
+    expect(screen.queryByText(/失分提醒折叠/)).not.toBeInTheDocument();
   });
 
   it("renders fill answers highlighted in their original blanks with collapsed analysis", async () => {

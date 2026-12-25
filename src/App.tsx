@@ -817,8 +817,8 @@ export default function App({
               <span className="module-icon"><Icon name="book" size={28} /></span>
               <span className="module-number">{studyContent.shorts.length}</span>
               <strong>简答题背诵</strong>
-              <span className="module-meta">参考答案直接可见 · 失分提醒折叠</span>
-              <span className="module-description">按要点复述，再对照高亮答案与公式</span>
+              <span className="module-meta">老师标准答案直接可见 · 核心答案高亮</span>
+              <span className="module-description">先看题干尝试复述，再对照标准答案</span>
               <span className="module-link">开始背诵 <Icon name="arrow" size={18} /></span>
             </button>
           </section>
