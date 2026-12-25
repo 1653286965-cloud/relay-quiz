@@ -29,7 +29,7 @@ describe("verified PPT references", () => {
       ...studyFile.fills,
       ...studyFile.shorts
     ] as { id: string; pptRefs?: { chapterId: string; page: number; evidence: string }[] }[];
-    expect(allItems).toHaveLength(250);
+    expect(allItems).toHaveLength(260);
     const mapped = allItems.filter((item) => item.pptRefs && item.pptRefs.length > 0);
     expect(mapped.length).toBeGreaterThan(0);
 
@@ -68,9 +68,9 @@ describe("verified PPT references", () => {
   it("reports audited coverage without inventing a reference for every item", () => {
     const refs = new Set(Object.keys(pptFile.referencesByItem));
     expect(refs.size).toBeGreaterThan(20);
-    expect(refs.size).toBeLessThan(250);
-    expect(pptFile.coverage.total).toBe(250);
+    expect(refs.size).toBeLessThan(260);
+    expect(pptFile.coverage.total).toBe(260);
     expect(pptFile.coverage.mapped).toBe(refs.size);
-    expect(pptFile.coverage.unmapped).toBe(250 - refs.size);
+    expect(pptFile.coverage.unmapped).toBe(260 - refs.size);
   });
 });

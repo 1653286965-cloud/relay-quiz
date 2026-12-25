@@ -15,7 +15,9 @@
         "judgment": 30,
         "fill": 0,
         "short": 20
-      }
+      },
+      "shortFile": "第一章概述简答题满分答案81-100题.docx",
+      "shortSha256": "799f98ceb2b0fdd2a26c9acce73a59de1817efec9c4e086ca2389046e2294265"
     },
     {
       "id": "chapter-02",
@@ -30,8 +32,10 @@
         "multiple": 0,
         "judgment": 30,
         "fill": 25,
-        "short": 0
-      }
+        "short": 10
+      },
+      "shortFile": "第二章电网的电流保护简答题满分答案.docx",
+      "shortSha256": "8ae61f6d447e5eb885aac8edd6192e553883729cdba320e7caab92412cdbecd7"
     },
     {
       "id": "chapter-04",
@@ -55,7 +59,7 @@
       "shortTitle": "第五章自动重合闸",
       "description": "自动重合闸分类、前加速与后加速、单相重合与潜供电流",
       "file": "第五章输电线路自动重合闸专项测验解析.docx",
-      "sha256": "2ad9899a992a9e592750e351d2a30926f3d1dc36527d2d0c03c0fa9f3474a0e5",
+      "sha256": "581439e8bc67617cf9e80eebe139b7265d2713e6c8931c5e8aaebd6a953baba7",
       "counts": {
         "objective": 13,
         "single": 8,
@@ -71,7 +75,7 @@
       "shortTitle": "期中测验",
       "description": "概述、电流、距离、纵联与重合闸综合训练",
       "file": "继电保护原理期中测验解析.docx",
-      "sha256": "fbaefc17dd3bccf116274101d43c900fa3c58f84f5997c50e52015437bed7128",
+      "sha256": "53b936d57fb136bc89ee54261893a8bcda69badf226d2e35a6a5c6d775a8735c",
       "counts": {
         "objective": 13,
         "single": 10,

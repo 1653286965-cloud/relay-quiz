@@ -1603,9 +1603,9 @@
     ]
   },
   "coverage": {
-    "total": 250,
+    "total": 260,
     "mapped": 138,
-    "unmapped": 112,
+    "unmapped": 122,
     "byModule": {
       "objective": {
         "mapped": 98,
@@ -1619,8 +1619,8 @@
       },
       "short": {
         "mapped": 5,
-        "total": 22,
-        "unmapped": 17
+        "total": 32,
+        "unmapped": 27
       }
     },
     "unmappedIds": [
@@ -1735,7 +1735,17 @@
       "short:chapter-01:93",
       "short:chapter-01:95",
       "short:chapter-01:98",
-      "short:chapter-01:99"
+      "short:chapter-01:99",
+      "short:chapter-02:1",
+      "short:chapter-02:10",
+      "short:chapter-02:2",
+      "short:chapter-02:3",
+      "short:chapter-02:4",
+      "short:chapter-02:5",
+      "short:chapter-02:6",
+      "short:chapter-02:7",
+      "short:chapter-02:8",
+      "short:chapter-02:9"
     ]
   }
 }

@@ -19,7 +19,7 @@ describe("generated learning content", () => {
   it("keeps the agreed module counts", () => {
     expect(studyFile.fills).toHaveLength(39);
     expect(studyFile.fills.reduce((total, item) => total + item.answers.length, 0)).toBe(41);
-    expect(studyFile.shorts).toHaveLength(22);
+    expect(studyFile.shorts).toHaveLength(32);
   });
 
   it("uses stable and globally unique identifiers", () => {
@@ -28,8 +28,8 @@ describe("generated learning content", () => {
       ...studyFile.fills.map((item) => item.id),
       ...studyFile.shorts.map((item) => item.id)
     ];
-    expect(ids).toHaveLength(250);
-    expect(new Set(ids).size).toBe(250);
+    expect(ids).toHaveLength(260);
+    expect(new Set(ids).size).toBe(260);
   });
 
   it("keeps every objective answer aligned with its available options", () => {
@@ -57,11 +57,41 @@ describe("generated learning content", () => {
     );
   });
 
-  it("retains structured short answers including the midterm formula and table", () => {
+  it("uses concise teacher-standard short answers for chapters 1 and 2", () => {
     expect(studyFile.shorts.filter((item) => item.sourceId === "chapter-01")).toHaveLength(20);
+    expect(studyFile.shorts.filter((item) => item.sourceId === "chapter-02")).toHaveLength(10);
     expect(studyFile.shorts.filter((item) => item.sourceId === "midterm")).toHaveLength(2);
     expect(studyFile.shorts.every((item) => item.answerBlocks.length > 0)).toBe(true);
 
+    const currentChapterShorts = studyFile.shorts.filter(
+      (item) => item.sourceId === "chapter-01" || item.sourceId === "chapter-02"
+    );
+    for (const item of currentChapterShorts) {
+      expect(item.answerBlocks).toHaveLength(1);
+      expect(item.answerBlocks[0]).toMatchObject({ type: "paragraph" });
+      expect(item.detailBlocks).toEqual([]);
+    }
+
+    const q81 = studyFile.shorts.find((item) => item.id === "short:chapter-01:81");
+    expect(q81?.answerBlocks[0]).toEqual({
+      type: "paragraph",
+      text: "①可靠性：不需要动作时不误动（安全性），应动作时不拒动（信赖性）。②选择性：在必要的最小范围内切除故障，尽可能保留非故障部分供电。③速动性：尽快切除故障以限制损坏、低电压持续时间和稳定性风险。④灵敏性：能反映规定范围内各种规定条件下的故障或异常。"
+    });
+
+    const q1 = studyFile.shorts.find((item) => item.id === "short:chapter-02:1");
+    expect(q1?.answerBlocks[0]).toEqual({
+      type: "paragraph",
+      text: "①上级Ⅱ段动作电流按下级Ⅰ段定值乘配合可靠系数；有分支时按定义正确引入Kb并取不利值。②动作时间比下级Ⅰ段增加一个级差。③按最小方式本线末端两相短路检验灵敏度。④不足时可考虑与下级Ⅱ段配合、降低动作定值扩大范围，并相应延长时间，重新核验选择性。"
+    });
+
+    const q5 = studyFile.shorts.find((item) => item.id === "short:chapter-02:5");
+    expect(q5?.answerBlocks[0]).toMatchObject({ type: "paragraph" });
+    expect("text" in q5!.answerBlocks[0] ? q5!.answerBlocks[0].text : "").toContain(
+      "零序方向元件无相间方向保护那样的近区电压死区"
+    );
+    expect(currentChapterShorts.every((item) => !JSON.stringify(item).includes("评分建议"))).toBe(true);
+
+    // The midterm keeps its pre-existing structured formula and table answers.
     const q18 = studyFile.shorts.find((item) => item.id === "short:midterm:18");
     const q19 = studyFile.shorts.find((item) => item.id === "short:midterm:19");
     expect(q18?.answerBlocks.some((block) => block.type === "formula")).toBe(true);

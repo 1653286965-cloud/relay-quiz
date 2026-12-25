@@ -46,7 +46,7 @@ describe("home and study modules", () => {
 
     expect(screen.getByRole("button", { name: /进入客观题闯关/ })).toHaveTextContent("189");
     expect(screen.getByRole("button", { name: /进入填空题识记/ })).toHaveTextContent("39");
-    expect(screen.getByRole("button", { name: /进入简答题背诵/ })).toHaveTextContent("22");
+    expect(screen.getByRole("button", { name: /进入简答题背诵/ })).toHaveTextContent("32");
     expect(screen.getByText("106 单选 · 10 多选 · 73 判断")).toBeInTheDocument();
   });
 
@@ -68,7 +68,7 @@ describe("home and study modules", () => {
     await expect(within(card).findByText(/第二章 第2页/)).resolves.toBeVisible();
   });
 
-  it("shows the short reference answer immediately while keeping reminders folded", async () => {
+  it("shows the concise teacher-standard short answers without old reminders", async () => {
     const user = userEvent.setup();
     render(<App repository={repository} />);
     await screen.findByRole("heading", { name: "继电保护刷题" });
@@ -77,10 +77,13 @@ describe("home and study modules", () => {
 
     await user.type(screen.getByRole("searchbox", { name: "搜索简答题" }), "四项基本要求");
     const card = screen.getByRole("article", { name: /第一章 概述.*第 81 题/ });
-    expect(within(card).getAllByText(/选择性：保护只切除故障元件/)[0]).toBeVisible();
-    const reminder = within(card).getByText(/可靠性有两个侧面/);
-    expect(reminder.closest("details")).not.toHaveAttribute("open");
-    expect(reminder).not.toBeVisible();
+    expect(card).toHaveTextContent("①可靠性：不需要动作时不误动（安全性），应动作时不拒动（信赖性）。");
+    expect(within(card).queryByText("失分提醒与补充")).not.toBeInTheDocument();
+
+    await user.clear(screen.getByRole("searchbox", { name: "搜索简答题" }));
+    await user.type(screen.getByRole("searchbox", { name: "搜索简答题" }), "近区电压死区");
+    const chapter2Card = screen.getByRole("article", { name: /第二章 电流保护.*第 5 题/ });
+    expect(chapter2Card).toHaveTextContent("零序方向元件无相间方向保护那样的近区电压死区");
   });
 
   it("renders the midterm short-answer formula and table as structured content", async () => {

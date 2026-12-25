@@ -3,6 +3,10 @@
 
 This is a build-time script. The PWA only ships the generated JSON files and
 never parses DOCX files at runtime.
+
+For chapter 1 and chapter 2 short answers, the concise teacher-standard DOCX
+files are authoritative. The older chapter documents remain the source for
+objective questions and fill-in answers only.
 """
 
 from __future__ import annotations
@@ -66,15 +70,77 @@ SOURCES = [
 
 EXPECTED = {
     "chapter-01": {"single": 40, "multiple": 10, "judgment": 30, "fill": 0, "short": 20},
-    "chapter-02": {"single": 40, "multiple": 0, "judgment": 30, "fill": 25, "short": 0},
+    "chapter-02": {"single": 40, "multiple": 0, "judgment": 30, "fill": 25, "short": 10},
     "chapter-04": {"single": 8, "multiple": 0, "judgment": 5, "fill": 5, "short": 0},
     "chapter-05": {"single": 8, "multiple": 0, "judgment": 5, "fill": 5, "short": 0},
     "midterm": {"single": 10, "multiple": 0, "judgment": 3, "fill": 4, "short": 2},
 }
 
+SHORT_OVERRIDES = {
+    "chapter-01": {
+        "file": "第一章概述简答题满分答案81-100题.docx",
+        "first": 81,
+        "last": 100,
+    },
+    "chapter-02": {
+        "file": "第二章电网的电流保护简答题满分答案.docx",
+        "first": 1,
+        "last": 10,
+    },
+}
+
 
 def normalize(text: str) -> str:
     return re.sub(r"[\s\u00a0]+", " ", text).strip()
+
+
+def extract_short_override(source_id: str) -> tuple[list[dict[str, Any]], bytes]:
+    """Read one concise recitation DOCX produced from the backend standard answers."""
+    config = SHORT_OVERRIDES[source_id]
+    path = WORKSPACE_DIR / config["file"]
+    raw = path.read_bytes()
+    paragraphs = Document(path).paragraphs
+    shorts: list[dict[str, Any]] = []
+    pending: tuple[int, str] | None = None
+
+    for paragraph in paragraphs:
+        style_name = paragraph.style.name
+        text = normalize(paragraph.text)
+        if style_name == "背诵题目":
+            if pending is not None:
+                raise ValueError(f"{config['file']}: question {pending[0]} has no answer")
+            match = re.match(r"^(\d+)[．.]\s*(.+)$", text)
+            if not match:
+                raise ValueError(f"{config['file']}: malformed short-answer prompt: {text[:80]}")
+            pending = (int(match.group(1)), match.group(2).strip())
+        elif style_name == "标准答案":
+            if pending is None:
+                raise ValueError(f"{config['file']}: standard answer has no prompt")
+            original_no, stem = pending
+            if not text or "评分建议" in text:
+                raise ValueError(f"{config['file']}: short answer {original_no} is empty or contains scoring notes")
+            shorts.append(
+                {
+                    "id": f"short:{source_id}:{original_no}",
+                    "module": "short",
+                    "sourceId": source_id,
+                    "originalNo": original_no,
+                    "prompt": stem,
+                    "answerBlocks": [{"type": "paragraph", "text": text}],
+                    "detailBlocks": [],
+                }
+            )
+            pending = None
+
+    if pending is not None:
+        raise ValueError(f"{config['file']}: question {pending[0]} has no answer")
+    expected_numbers = list(range(config["first"], config["last"] + 1))
+    actual_numbers = [item["originalNo"] for item in shorts]
+    if actual_numbers != expected_numbers:
+        raise ValueError(
+            f"{config['file']}: short-answer numbers {actual_numbers} != expected {expected_numbers}"
+        )
+    return shorts, raw
 
 
 def clean_stem(text: str) -> tuple[int, str]:
@@ -83,6 +149,17 @@ def clean_stem(text: str) -> tuple[int, str]:
     if not match:
         raise ValueError(f"Question stem has no original number: {value[:80]}")
     return int(match.group(1)), match.group(2)
+
+
+def source_stem(source_id: str, text: str) -> tuple[int, str]:
+    """Return the printed question number, including the midterm's unnumbered figure prompt."""
+    try:
+        return clean_stem(text)
+    except ValueError:
+        value = normalize(text)
+        if source_id == "midterm" and value.startswith("如图1所示单侧电源网络"):
+            return 19, value
+        raise
 
 
 def strip_prefix(text: str, prefixes: tuple[str, ...]) -> str:
@@ -224,12 +301,19 @@ def extract_source(source: dict[str, str]) -> tuple[list[dict[str, Any]], list[d
     questions: list[dict[str, Any]] = []
     fills: list[dict[str, Any]] = []
     shorts: list[dict[str, Any]] = []
+    short_source_meta: dict[str, str] = {}
+    if source["id"] in SHORT_OVERRIDES:
+        shorts, short_raw = extract_short_override(source["id"])
+        short_source_meta = {
+            "shortFile": SHORT_OVERRIDES[source["id"]]["file"],
+            "shortSha256": hashlib.sha256(short_raw).hexdigest(),
+        }
     seen_short_numbers: set[int] = set()
 
     for index, paragraph in enumerate(paragraphs):
-        if paragraph.style.name != "题干":
+        if paragraph.style.name != "题干" or not normalize(paragraph.text):
             continue
-        original_no, stem = clean_stem(paragraph.text)
+        original_no, stem = source_stem(source["id"], paragraph.text)
         blocks = following_blocks(paragraphs, index)
         options = [option_from_text(item.text) for item in blocks if item.style.name == "选项"]
         answer_lines = [item.text for item in blocks if item.style.name == "答案行"]
@@ -280,7 +364,7 @@ def extract_source(source: dict[str, str]) -> tuple[list[dict[str, Any]], list[d
             )
             continue
 
-        if source["id"] == "chapter-01":
+        if source["id"] == "chapter-01" and source["id"] not in SHORT_OVERRIDES:
             reference_paragraphs = [
                 normalize(item.text)
                 for item in blocks
@@ -324,9 +408,11 @@ def extract_source(source: dict[str, str]) -> tuple[list[dict[str, Any]], list[d
             stem_paragraph = next(
                 paragraph
                 for paragraph in paragraphs
-                if paragraph.style.name == "题干" and clean_stem(paragraph.text)[0] == original_no
+                if paragraph.style.name == "题干"
+                and normalize(paragraph.text)
+                and source_stem(source["id"], paragraph.text)[0] == original_no
             )
-            _, stem = clean_stem(stem_paragraph.text)
+            _, stem = source_stem(source["id"], stem_paragraph.text)
             shorts.append(
                 {
                     "id": f"short:{source['id']}:{original_no}",
@@ -366,6 +452,7 @@ def extract_source(source: dict[str, str]) -> tuple[list[dict[str, Any]], list[d
             "short": len(shorts),
         },
     }
+    manifest.update(short_source_meta)
     return questions, fills, shorts, manifest
 
 
@@ -381,7 +468,7 @@ def build_content() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         all_shorts.extend(shorts)
         manifests.append(manifest)
 
-    if len(all_questions) != 189 or len(all_fills) != 39 or len(all_shorts) != 22:
+    if len(all_questions) != 189 or len(all_fills) != 39 or len(all_shorts) != 32:
         raise ValueError(
             f"Unexpected totals: objective={len(all_questions)}, fill={len(all_fills)}, short={len(all_shorts)}"
         )
@@ -441,7 +528,7 @@ def main() -> int:
             print("Coverage report is stale: docs/ppt-coverage.md", file=sys.stderr)
             return 1
         print(
-            "Content check passed: 189 objective, 39 fill (41 blanks), 22 short; "
+            "Content check passed: 189 objective, 39 fill (41 blanks), 32 short; "
             f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
         )
         return 0
@@ -452,7 +539,7 @@ def main() -> int:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report_content, encoding="utf-8", newline="\n")
     print(
-        "Generated: 189 objective, 39 fill (41 blanks), 22 short; "
+        "Generated: 189 objective, 39 fill (41 blanks), 32 short; "
         f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
     )
     return 0

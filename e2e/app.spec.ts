@@ -10,7 +10,7 @@ test("home exposes three modules and an incorrect objective answer reveals its e
   await expect(page.getByRole("heading", { name: "继电保护刷题" })).toBeVisible();
   await expect(page.getByRole("button", { name: /进入客观题闯关/ })).toContainText("189");
   await expect(page.getByRole("button", { name: /进入填空题识记/ })).toContainText("39");
-  await expect(page.getByRole("button", { name: /进入简答题背诵/ })).toContainText("22");
+  await expect(page.getByRole("button", { name: /进入简答题背诵/ })).toContainText("32");
 
   await page.getByRole("button", { name: /进入客观题闯关/ }).click();
   await page.getByRole("button", { name: "第一章 概述：随机10题" }).click();

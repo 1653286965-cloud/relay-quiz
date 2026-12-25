@@ -17,6 +17,8 @@ export interface SourceManifest {
   description: string;
   file: string;
   sha256: string;
+  shortFile?: string;
+  shortSha256?: string;
   counts: {
     objective: number;
     single: number;
