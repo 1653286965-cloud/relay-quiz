@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import questionsFile from "../src/data/questions.generated.json";
 import studyFile from "../src/data/study.generated.json";
+import { FORMULA_SHEETS } from "../src/data/formula-sheets";
 
 describe("generated learning content", () => {
   it("contains the complete objective question bank", () => {
@@ -20,6 +21,28 @@ describe("generated learning content", () => {
     expect(studyFile.fills).toHaveLength(39);
     expect(studyFile.fills.reduce((total, item) => total + item.answers.length, 0)).toBe(41);
     expect(studyFile.shorts).toHaveLength(32);
+  });
+
+  it("provides separate formula sheets for calculation questions 20 and 21", () => {
+    expect(FORMULA_SHEETS.map((sheet) => sheet.id)).toEqual(["q20", "q21"]);
+    expect(FORMULA_SHEETS.map((sheet) => sheet.number)).toEqual([20, 21]);
+
+    const items = FORMULA_SHEETS.flatMap((sheet) => sheet.sections.flatMap((section) => section.items));
+    expect(items.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(items.map((item) => item.id)).size).toBe(items.length);
+    expect(items.every((item) => item.label && item.expression && item.note)).toBe(true);
+
+    const q20 = JSON.stringify(FORMULA_SHEETS.find((sheet) => sheet.id === "q20"));
+    expect(q20).toContain("K<sub>ss</sub>");
+    expect(q20).toContain("5.25");
+    expect(q20).toContain("K<sub>sen.近</sub>");
+    expect(q20).toContain("K<sub>sen.远</sub>");
+
+    const q21 = JSON.stringify(FORMULA_SHEETS.find((sheet) => sheet.id === "q21"));
+    expect(q21).toContain("K<sub>b.min</sub>");
+    expect(q21).toContain("Z<sub>set.1</sub><sup>Ⅱ</sup>");
+    expect(q21).toContain("1.25");
+    expect(q21).toContain("Z<sub>m</sub>");
   });
 
   it("uses stable and globally unique identifiers", () => {

@@ -40,7 +40,7 @@ async function answerCorrect(user: ReturnType<typeof userEvent.setup>, question:
 }
 
 describe("home and study modules", () => {
-  it("shows all three learning modules with the agreed counts", async () => {
+  it("shows all four learning modules with the agreed counts", async () => {
     render(<App repository={repository} />);
     await screen.findByRole("heading", { name: "继电保护刷题" });
 
@@ -50,6 +50,35 @@ describe("home and study modules", () => {
     expect(screen.getByText("106 单选 · 10 多选 · 73 判断")).toBeInTheDocument();
     expect(screen.getByText("老师标准答案直接可见 · 核心答案高亮")).toBeInTheDocument();
     expect(screen.queryByText(/失分提醒折叠/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /进入公式速记/ })).toHaveTextContent("2");
+    expect(screen.getByText("第20题 · 第21题分开背诵")).toBeInTheDocument();
+  });
+
+  it("shows formula quick reference with questions 20 and 21 separated", async () => {
+    const user = userEvent.setup();
+    render(<App repository={repository} />);
+    await screen.findByRole("heading", { name: "继电保护刷题" });
+    await user.click(screen.getByRole("button", { name: /进入公式速记/ }));
+    await screen.findByRole("heading", { name: "公式速记" });
+
+    expect(screen.getByText("显示 2 / 2 组公式")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "三段式电流保护" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "二段式距离保护" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Ⅰ段最小保护范围" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "保护1 · 距离Ⅱ段" })).toBeVisible();
+    expect(screen.getByText(/Kb\.min 是分支系数/)).toBeVisible();
+    expect(screen.getAllByText("本题").length).toBeGreaterThan(5);
+
+    await user.click(screen.getByRole("button", { name: "第20题 电流保护" }));
+    expect(screen.getByText("显示 1 / 2 组公式")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "三段式电流保护" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "二段式距离保护" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "第21题 距离保护" }));
+    expect(screen.getByText("显示 1 / 2 组公式")).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "三段式电流保护" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "二段式距离保护" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "距离Ⅱ段灵敏度" })).toBeVisible();
   });
 
   it("renders fill answers highlighted in their original blanks with collapsed analysis", async () => {

@@ -5,12 +5,13 @@ const questionData = JSON.parse(
   readFileSync(new URL("../src/data/questions.generated.json", import.meta.url), "utf8")
 ) as { questions: { stem: string; type: string; options: { key: string; text: string }[]; correctKeys: string[]; analysis: string }[] };
 
-test("home exposes three modules and an incorrect objective answer reveals its explanation", async ({ page }) => {
+test("home exposes four modules and an incorrect objective answer reveals its explanation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "继电保护刷题" })).toBeVisible();
   await expect(page.getByRole("button", { name: /进入客观题闯关/ })).toContainText("189");
   await expect(page.getByRole("button", { name: /进入填空题识记/ })).toContainText("39");
   await expect(page.getByRole("button", { name: /进入简答题背诵/ })).toContainText("32");
+  await expect(page.getByRole("button", { name: /进入公式速记/ })).toContainText("2");
 
   await page.getByRole("button", { name: /进入客观题闯关/ }).click();
   await page.getByRole("button", { name: "第一章 概述：随机10题" }).click();
@@ -111,7 +112,7 @@ for (const viewport of [
   { name: "tablet", width: 820, height: 1180 },
   { name: "desktop", width: 1440, height: 960 }
 ]) {
-  test(`${viewport.name} layout has no horizontal overflow in the three modules`, async ({ page }) => {
+  test(`${viewport.name} layout has no horizontal overflow in the four modules`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "继电保护刷题" })).toBeVisible();
@@ -122,6 +123,21 @@ for (const viewport of [
     await page.getByRole("button", { name: /进入简答题背诵/ }).click();
     await page.getByRole("searchbox", { name: "搜索简答题" }).fill("线路AB末端");
     await expect(page.getByRole("table")).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
+      .toBe(true);
+
+    await page.getByRole("button", { name: "返回首页" }).click();
+    await page.getByRole("button", { name: /进入公式速记/ }).click();
+    await expect(page.getByRole("heading", { name: "公式速记" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "三段式电流保护" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "二段式距离保护" })).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
+      .toBe(true);
+    await page.getByRole("button", { name: "第21题 距离保护" }).click();
+    await expect(page.getByRole("heading", { name: "三段式电流保护" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "二段式距离保护" })).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
       .toBe(true);

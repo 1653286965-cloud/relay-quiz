@@ -11,6 +11,7 @@ import {
 
 import questionsFile from "./data/questions.generated.json";
 import studyFile from "./data/study.generated.json";
+import { FORMULA_SHEETS, type FormulaSheetId } from "./data/formula-sheets";
 import { createBackup, parseBackup, type WrongEntry } from "./lib/backup";
 import type {
   ContentBlock,
@@ -34,7 +35,7 @@ interface AppProps {
   seedFactory?: () => number;
 }
 
-type ViewName = "home" | "objective" | "practice" | "results" | "wrongbook" | "fills" | "shorts" | "bank";
+type ViewName = "home" | "objective" | "practice" | "results" | "wrongbook" | "fills" | "shorts" | "formulas" | "bank";
 
 interface Feedback {
   selected: string[];
@@ -62,6 +63,7 @@ function Icon({ name, size = 22 }: { name: string; size?: number }) {
     check: <path d="m5 12 4 4L19 6" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
     book: <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm0 0V19M8 7h8M8 11h6" />,
+    sigma: <path d="M18 5H5l7 7-7 7h13M16 5v3m0 8v3" />,
     quiz: <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4" />,
     pen: <path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Zm10-12 3 3" />,
     medal: <path d="M8 3h8l-2 6h-4L8 3Zm4 6a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm0 2.5 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2Z" />,
@@ -327,6 +329,121 @@ function ObjectiveBankReader({
 
 function questionBankCount(questions: Question[], sourceId: string): number {
   return questions.filter((question) => question.sourceId === sourceId).length;
+}
+
+function FormulaCheatsheet({ onBack }: { onBack: () => void }) {
+  const [filter, setFilter] = useState<"all" | FormulaSheetId>("all");
+  const visible = FORMULA_SHEETS.filter((sheet) => filter === "all" || sheet.id === filter);
+  const filters: { id: "all" | FormulaSheetId; label: string }[] = [
+    { id: "all", label: "全部公式" },
+    { id: "q20", label: "第20题 电流保护" },
+    { id: "q21", label: "第21题 距离保护" }
+  ];
+
+  return (
+    <div className="app-shell study-shell theme-formula">
+      <header className="topbar">
+        <button type="button" className="text-button" onClick={onBack}>
+          <Icon name="back" /> 返回首页
+        </button>
+        <span className="topbar-title">公式速记</span>
+        <div className="brand-mini">
+          <span className="brand-mark small">继</span>
+          <span>继电保护刷题</span>
+        </div>
+      </header>
+      <main className="page">
+        <section className="page-intro">
+          <p className="eyebrow">速记模式 · 第20题与第21题分开看</p>
+          <h1>公式速记</h1>
+          <p>先背公式，再看适用条件、本题代入和易错点。两组可同时浏览，也可单独记忆其中一题。</p>
+        </section>
+
+        <div className="formula-toolbar">
+          <div className="formula-filter-row" role="group" aria-label="公式分组">
+            {filters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`filter-chip ${filter === item.id ? "active" : ""}`}
+                aria-pressed={filter === item.id}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <p className="formula-count" aria-live="polite">
+            显示 {visible.length} / {FORMULA_SHEETS.length} 组公式
+          </p>
+        </div>
+
+        <section className="formula-sheets" aria-label="公式速记列表">
+          {visible.map((sheet) => (
+            <article
+              key={sheet.id}
+              className={`formula-sheet tone-${sheet.tone}`}
+              aria-labelledby={`formula-sheet-${sheet.id}`}
+            >
+              <header className="formula-sheet-header">
+                <div className="formula-sheet-title">
+                  <span className="type-badge">{sheet.badge}</span>
+                  <h2 id={`formula-sheet-${sheet.id}`}>{sheet.title}</h2>
+                </div>
+                <p className="formula-sheet-subtitle">{sheet.subtitle}</p>
+                <div className="formula-sheet-meta">
+                  <span className="formula-mnemonic">口诀　{sheet.mnemonic}</span>
+                  <span className="formula-ppt">{sheet.pptPages}</span>
+                </div>
+              </header>
+
+              {sheet.sections.map((section, sectionIndex) => (
+                <section
+                  key={section.id}
+                  className="formula-section"
+                  aria-labelledby={`formula-section-${section.id}`}
+                >
+                  <div className="formula-section-heading">
+                    <span>{String(sectionIndex + 1).padStart(2, "0")}</span>
+                    <h3 id={`formula-section-${section.id}`}>{section.title}</h3>
+                  </div>
+                  <div className="formula-grid">
+                    {section.items.map((item, itemIndex) => (
+                      <div key={item.id} className="formula-item">
+                        <header className="formula-item-header">
+                          <span className="formula-item-index">
+                            {sectionIndex + 1}.{itemIndex + 1}
+                          </span>
+                          <h4>{item.label}</h4>
+                          {item.tag ? <span className="formula-tag">{item.tag}</span> : null}
+                        </header>
+                        <div
+                          className="formula-expression"
+                          dangerouslySetInnerHTML={{ __html: item.expression }}
+                        />
+                        <p className="formula-note">{item.note}</p>
+                        {item.example ? (
+                          <p className="formula-example">
+                            <strong>本题</strong>
+                            <span dangerouslySetInnerHTML={{ __html: item.example }} />
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ))}
+
+              <footer className="formula-exam-tip">
+                <strong>考场提示</strong>
+                <span>{sheet.examTip}</span>
+              </footer>
+            </article>
+          ))}
+        </section>
+      </main>
+    </div>
+  );
 }
 
 function StudyReader({
@@ -739,6 +856,9 @@ export default function App({
   if (view === "shorts") {
     return <StudyReader mode="short" items={studyContent.shorts} sources={studyContent.sources} onBack={() => navigate("home")} />;
   }
+  if (view === "formulas") {
+    return <FormulaCheatsheet onBack={() => navigate("home")} />;
+  }
   if (view === "bank") {
     return <ObjectiveBankReader questions={questionBank} sources={sources} onBack={() => navigate("objective")} />;
   }
@@ -821,6 +941,20 @@ export default function App({
               <span className="module-description">先看题干尝试复述，再对照标准答案</span>
               <span className="module-link">开始背诵 <Icon name="arrow" size={18} /></span>
             </button>
+
+            <button
+              type="button"
+              className="module-card formula-card"
+              aria-label="进入公式速记"
+              onClick={() => navigate("formulas")}
+            >
+              <span className="module-icon"><Icon name="sigma" size={28} /></span>
+              <span className="module-number">{FORMULA_SHEETS.length}</span>
+              <strong>公式速记</strong>
+              <span className="module-meta">第20题 · 第21题分开背诵</span>
+              <span className="module-description">电流保护与距离保护，整定、校验一步查</span>
+              <span className="module-link">开始速记 <Icon name="arrow" size={18} /></span>
+            </button>
           </section>
 
           {wrongEntries.length > 0 ? (
@@ -840,7 +974,7 @@ export default function App({
           ) : null}
 
           <footer className="home-footer">
-            <span>题目来自当前文件夹的五份解析文档</span>
+            <span>题库与公式按期中第20、21题标准答案整理</span>
             <span>首次打开后可离线使用 · 记录只保存在本机</span>
           </footer>
         </main>
