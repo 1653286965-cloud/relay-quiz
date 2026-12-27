@@ -43,6 +43,11 @@ describe("generated learning content", () => {
     expect(q21).toContain("Z<sub>set.1</sub><sup>Ⅱ</sup>");
     expect(q21).toContain("1.25");
     expect(q21).toContain("Z<sub>m</sub>");
+
+    const renderedMath = items.flatMap((item) => [item.expression, item.example ?? ""]).join(" ");
+    expect(renderedMath).not.toContain("÷");
+    expect(items.filter((item) => item.expression.includes('class="frac"')).length).toBeGreaterThanOrEqual(10);
+    expect(items.filter((item) => item.example?.includes('class="frac"')).length).toBeGreaterThanOrEqual(8);
   });
 
   it("uses stable and globally unique identifiers", () => {

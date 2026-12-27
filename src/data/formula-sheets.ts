@@ -28,6 +28,9 @@ export interface FormulaSheet {
   sections: FormulaSection[];
 }
 
+const frac = (numerator: string, denominator: string) =>
+  `<span class="frac"><span class="frac-num">${numerator}</span><span class="frac-den">${denominator}</span></span>`;
+
 export const FORMULA_SHEETS: FormulaSheet[] = [
   {
     id: "q20",
@@ -55,27 +58,27 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
             id: "q20-emf",
             label: "相电动势与两相分子",
             expression:
-              "E<sub>φ</sub> = 10.5 ÷ √3 ≈ 6.062 kV<br>(√3 ÷ 2)E<sub>φ</sub> = 5.25 kV",
-            note: "整定电流用 Eφ；最小方式两相短路的分子可直接用 5.25 kV。kV÷Ω 得到 kA。",
+              `E<sub>φ</sub> = ${frac("10.5", "√3")} ≈ 6.062 kV<br>${frac("√3", "2")}E<sub>φ</sub> = 5.25 kV`,
+            note: "整定电流用 Eφ；最小方式两相短路的分子可直接用 5.25 kV。kV 除以 Ω 得到 kA。",
           },
           {
             id: "q20-max-three-phase",
             label: "最大方式三相短路",
             tag: "整定用",
             expression:
-              "I<sub>k.max</sub><sup>(3)</sup> = E<sub>φ</sub> ÷ (X<sub>S.min</sub> + X<sub>Σ</sub>)",
+              `I<sub>k.max</sub><sup>(3)</sup> = ${frac("E<sub>φ</sub>", "X<sub>S.min</sub> + X<sub>Σ</sub>")}`,
             note: "最大运行方式电源电抗最小，Xs.min＝0.8 Ω；三相短路电流最大，用于确定动作电流。",
             example:
-              "B母线：6.062÷(0.8＋4.8)≈1.083 kA；C母线：6.062÷(0.8＋4.8＋7.2)≈0.474 kA",
+              `B母线：${frac("6.062", "0.8＋4.8")}≈1.083 kA；C母线：${frac("6.062", "0.8＋4.8＋7.2")}≈0.474 kA`,
           },
           {
             id: "q20-min-two-phase",
             label: "最小方式两相短路",
             tag: "校验用",
             expression:
-              "I<sub>k.min</sub><sup>(2)</sup> = (√3 ÷ 2)E<sub>φ</sub> ÷ (X<sub>S.max</sub> + X<sub>Σ</sub>)<br>= 5.25 ÷ (X<sub>S.max</sub> + X<sub>Σ</sub>)",
+              `I<sub>k.min</sub><sup>(2)</sup> = ${frac(`${frac("√3", "2")}E<sub>φ</sub>`, "X<sub>S.max</sub> + X<sub>Σ</sub>")}<br>= ${frac("5.25", "X<sub>S.max</sub> + X<sub>Σ</sub>")}`,
             note: "最小运行方式电源电抗最大，Xs.max＝1.2 Ω；两相短路电流比三相小，用于范围、灵敏系数和后备校验。",
-            example: "B母线：5.25÷(1.2＋4.8)＝875.0 A",
+            example: `B母线：${frac("5.25", "1.2＋4.8")}＝875.0 A`,
           },
         ],
       },
@@ -122,9 +125,9 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
             label: "保护1 · Ⅲ段动作电流",
             tag: "按负荷整定",
             expression:
-              "I<sub>op.1</sub><sup>Ⅲ</sup> = (K<sub>rel</sub><sup>Ⅲ</sup>K<sub>ss</sub> ÷ K<sub>re</sub>)I<sub>L.max</sub>",
+              `I<sub>op.1</sub><sup>Ⅲ</sup> = ${frac("K<sub>rel</sub><sup>Ⅲ</sup>K<sub>ss</sub>", "K<sub>re</sub>")} × I<sub>L.max</sub>`,
             note: "可靠系数与自启动系数在分子，返回系数在分母。Kre＜1，位于分母也会使动作电流增大。",
-            example: "(1.15×1.5÷0.85)×150≈304.4 A",
+            example: `${frac("1.15×1.5", "0.85")}×150≈304.4 A`,
           },
           {
             id: "q20-time-3",
@@ -144,35 +147,35 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
             label: "Ⅰ段最小保护范围",
             tag: "最小方式 · 两相",
             expression:
-              "I<sub>op.1</sub><sup>Ⅰ</sup> = 5.25 ÷ (X<sub>S.max</sub> + z<sub>1</sub>l<sub>min</sub>)<br>l<sub>min</sub> = [5.25 ÷ I<sub>op.1</sub><sup>Ⅰ</sup> − X<sub>S.max</sub>] ÷ z<sub>1</sub>",
+              `I<sub>op.1</sub><sup>Ⅰ</sup> = ${frac("5.25", "X<sub>S.max</sub> + z<sub>1</sub>l<sub>min</sub>")}<br>l<sub>min</sub> = ${frac(`${frac("5.25", "I<sub>op.1</sub><sup>Ⅰ</sup>")} − X<sub>S.max</sub>`, "z<sub>1</sub>")}`,
             note: "令最小方式两相短路电流恰好等于Ⅰ段动作电流，反解边界距离。5.25 用 kV，动作电流换成 kA，算出的电抗单位才是 Ω。",
             example:
-              "(5.25÷1.299−1.2)÷0.4≈7.10 km；l<sub>min</sub>÷12×100%≈59.2%≥15%，满足",
+              `${frac(`${frac("5.25", "1.299")}−1.2`, "0.4")}≈7.10 km；${frac("l<sub>min</sub>", "12")}×100%≈59.2%≥15%，满足`,
           },
           {
             id: "q20-sensitivity-2",
             label: "Ⅱ段灵敏度",
             tag: "本线末端",
-            expression: "K<sub>sen</sub><sup>Ⅱ</sup> = I<sub>k.B.min</sub><sup>(2)</sup> ÷ I<sub>op.1</sub><sup>Ⅱ</sup> ≥ 1.3",
+            expression: `K<sub>sen</sub><sup>Ⅱ</sup> = ${frac("I<sub>k.B.min</sub><sup>(2)</sup>", "I<sub>op.1</sub><sup>Ⅱ</sup>")} ≥ 1.3`,
             note: "最小运行方式下本线路AB末端B母线两相短路；这是保护范围内最不利的校验条件。",
-            example: "875.0÷625.2≈1.40，满足",
+            example: `${frac("875.0", "625.2")}≈1.40，满足`,
           },
           {
             id: "q20-sensitivity-3-near",
             label: "Ⅲ段近后备",
             tag: "本线末端",
-            expression: "K<sub>sen.近</sub><sup>Ⅲ</sup> = I<sub>k.B.min</sub><sup>(2)</sup> ÷ I<sub>op.1</sub><sup>Ⅲ</sup> ≥ 1.3",
+            expression: `K<sub>sen.近</sub><sup>Ⅲ</sup> = ${frac("I<sub>k.B.min</sub><sup>(2)</sup>", "I<sub>op.1</sub><sup>Ⅲ</sup>")} ≥ 1.3`,
             note: "近后备仍看本线路AB末端B母线的最小两相短路电流，直接复用前面算出的 875.0 A。",
-            example: "875.0÷304.4≈2.87，满足",
+            example: `${frac("875.0", "304.4")}≈2.87，满足`,
           },
           {
             id: "q20-sensitivity-3-far",
             label: "Ⅲ段远后备",
             tag: "相邻线末端",
-            expression: "K<sub>sen.远</sub><sup>Ⅲ</sup> = I<sub>k.C.min</sub><sup>(2)</sup> ÷ I<sub>op.1</sub><sup>Ⅲ</sup> ≥ 1.2",
+            expression: `K<sub>sen.远</sub><sup>Ⅲ</sup> = ${frac("I<sub>k.C.min</sub><sup>(2)</sup>", "I<sub>op.1</sub><sup>Ⅲ</sup>")} ≥ 1.2`,
             note: "远后备看相邻线路BC末端C母线，总电抗要串入电源、AB和BC，分子仍为 5.25 kV。",
             example:
-              "I<sub>k.C.min</sub><sup>(2)</sup>＝5.25÷(1.2＋4.8＋7.2)≈0.3977 kA＝397.7 A；397.7÷304.4≈1.31，满足",
+              `I<sub>k.C.min</sub><sup>(2)</sup>＝${frac("5.25", "1.2＋4.8＋7.2")}≈0.3977 kA＝397.7 A；${frac("397.7", "304.4")}≈1.31，满足`,
           },
         ],
       },
@@ -248,17 +251,17 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
             id: "q21-stage-1-range",
             label: "距离Ⅰ段保护范围",
             tag: "阻抗比",
-            expression: "(Z<sub>set.1</sub><sup>Ⅰ</sup> ÷ Z<sub>AB</sub>) × 100% ≥ 15%",
+            expression: `${frac("Z<sub>set.1</sub><sup>Ⅰ</sup>", "Z<sub>AB</sub>")} × 100% ≥ 15%`,
             note: "Ⅰ段动作阻抗占本线路AB全长阻抗的百分比就是保护范围占比。",
-            example: "16.0÷20.0×100%＝80%≥15%，满足",
+            example: `${frac("16.0", "20.0")}×100%＝80%≥15%，满足`,
           },
           {
             id: "q21-sensitivity-2",
             label: "距离Ⅱ段灵敏度",
             tag: "覆盖本线全长",
-            expression: "K<sub>sen</sub><sup>Ⅱ</sup> = Z<sub>set.1</sub><sup>Ⅱ</sup> ÷ Z<sub>AB</sub> ≥ 1.25",
+            expression: `K<sub>sen</sub><sup>Ⅱ</sup> = ${frac("Z<sub>set.1</sub><sup>Ⅱ</sup>", "Z<sub>AB</sub>")} ≥ 1.25`,
             note: "Ⅱ段应可靠覆盖本线路AB全长。27.52 Ω大于AB全长20 Ω，还能伸入BC 7.52 Ω，但小于下级Ⅰ段14.4 Ω。",
-            example: "27.52÷20.0＝1.376≈1.38≥1.25，满足",
+            example: `${frac("27.52", "20.0")}＝1.376≈1.38≥1.25，满足`,
           },
           {
             id: "q21-fault-impedance",

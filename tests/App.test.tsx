@@ -68,6 +68,9 @@ describe("home and study modules", () => {
     expect(screen.getByRole("heading", { name: "保护1 · 距离Ⅱ段" })).toBeVisible();
     expect(screen.getByText(/Kb\.min 是分支系数/)).toBeVisible();
     expect(screen.getAllByText("本题").length).toBeGreaterThan(5);
+    expect(document.body.textContent).not.toContain("÷");
+    expect(document.querySelectorAll(".formula-expression .frac").length).toBeGreaterThan(10);
+    expect(document.querySelectorAll(".formula-example .frac").length).toBeGreaterThan(5);
 
     await user.click(screen.getByRole("button", { name: "第20题 电流保护" }));
     expect(screen.getByText("显示 1 / 2 组公式")).toBeVisible();

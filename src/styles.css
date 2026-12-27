@@ -800,11 +800,45 @@ button:disabled {
   font-size: 0.68em;
 }
 
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.16em;
+  vertical-align: middle;
+  line-height: 1.08;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.frac-num {
+  display: block;
+  padding: 0 0.24em 0.12em;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.frac-den {
+  display: block;
+  padding: 0.14em 0.24em 0;
+}
+
+.frac .frac {
+  margin: 0 0.08em;
+  font-size: 0.9em;
+}
+
+.formula-example .frac {
+  margin: 0 0.12em;
+  font-size: 0.94em;
+}
+
 .formula-note {
   margin: 0;
   color: #4e6271;
   font-size: 0.9rem;
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .formula-example {
@@ -831,6 +865,7 @@ button:disabled {
 .formula-example span {
   min-width: 0;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .formula-exam-tip {
