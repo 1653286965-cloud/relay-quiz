@@ -133,7 +133,8 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
             id: "q20-time-3",
             label: "Ⅲ段动作时限",
             tag: "阶梯时限",
-            expression: "t<sub>1</sub><sup>Ⅲ</sup> = t<sub>2</sub><sup>Ⅲ</sup> + Δt = 1.5 + 0.5 = 2.0 s",
+            expression:
+              't<sub>1</sub><sup>Ⅲ</sup> = t<sub>2</sub><sup>Ⅲ</sup> + Δt = 1.5 + 0.5 <span class="nowrap">= 2.0 s</span>',
             note: "与下级保护2的Ⅲ段配合，动作值低但延时最长，用来承担近后备和远后备。",
           },
         ],

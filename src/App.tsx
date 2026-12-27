@@ -1343,6 +1343,14 @@ export default function App({
                       {entry.mastered ? <span className="mastered-badge">已掌握</span> : null}
                     </header>
                     <h2>{question.stem}</h2>
+                    <ol className="wrongbook-options" aria-label="题目选项">
+                      {question.options.map((option) => (
+                        <li key={option.key} className="wrongbook-option">
+                          <span className="option-key">{option.key}</span>
+                          <span>{option.text}</span>
+                        </li>
+                      ))}
+                    </ol>
                     <div className="wrongbook-meta">
                       <strong className="wrong-count">累计做错 {entry.wrongCount} 次</strong>
                       <span>首次答错：{formatTime(entry.firstWrongAt)}</span>

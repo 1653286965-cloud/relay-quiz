@@ -620,7 +620,7 @@ button:disabled {
 
 .formula-sheets {
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
 .formula-sheet {
@@ -699,14 +699,14 @@ button:disabled {
 }
 
 .formula-section {
-  margin-top: 26px;
+  margin-top: 32px;
 }
 
 .formula-section-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 13px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .formula-section-heading > span {
@@ -732,14 +732,14 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 13px;
+  gap: 18px;
 }
 
 .formula-item {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 17px 18px;
+  padding: 20px 22px;
   border: 1px solid #e0e8ec;
   border-radius: 16px;
   background: #fbfdfd;
@@ -747,10 +747,10 @@ button:disabled {
 
 .formula-item-header {
   display: flex;
-  min-height: 30px;
+  min-height: 32px;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px 9px;
+  gap: 8px 10px;
 }
 
 .formula-item-index {
@@ -781,8 +781,8 @@ button:disabled {
 }
 
 .formula-expression {
-  padding: 13px 14px;
-  margin: 12px 0 10px;
+  padding: 16px 18px;
+  margin: 15px 0 13px;
   overflow-x: auto;
   border: 1px solid var(--sheet-border);
   border-radius: 12px;
@@ -791,7 +791,7 @@ button:disabled {
   font-family: "Cambria Math", "Times New Roman", "Songti SC", serif;
   font-size: clamp(1.04rem, 1.8vw, 1.18rem);
   font-weight: 600;
-  line-height: 1.75;
+  line-height: 1.95;
   white-space: normal;
 }
 
@@ -800,36 +800,40 @@ button:disabled {
   font-size: 0.68em;
 }
 
+.formula-expression .nowrap {
+  white-space: nowrap;
+}
+
 .frac {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 0 0.16em;
+  margin: 0 0.22em;
   vertical-align: middle;
-  line-height: 1.08;
+  line-height: 1.14;
   text-align: center;
   white-space: nowrap;
 }
 
 .frac-num {
   display: block;
-  padding: 0 0.24em 0.12em;
+  padding: 0 0.28em 0.16em;
   border-bottom: 1.5px solid currentColor;
 }
 
 .frac-den {
   display: block;
-  padding: 0.14em 0.24em 0;
+  padding: 0.18em 0.28em 0;
 }
 
 .frac .frac {
-  margin: 0 0.08em;
+  margin: 0 0.1em;
   font-size: 0.9em;
 }
 
 .formula-example .frac {
-  margin: 0 0.12em;
+  margin: 0 0.16em;
   font-size: 0.94em;
 }
 
@@ -837,7 +841,7 @@ button:disabled {
   margin: 0;
   color: #4e6271;
   font-size: 0.9rem;
-  line-height: 1.75;
+  line-height: 1.82;
   text-wrap: pretty;
 }
 
@@ -845,11 +849,11 @@ button:disabled {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding-top: 11px;
-  margin: auto 0 0;
+  padding-top: 14px;
+  margin: 14px 0 0;
   color: #243d50;
   font-size: 0.87rem;
-  line-height: 1.72;
+  line-height: 1.82;
 }
 
 .formula-example strong {
@@ -870,14 +874,14 @@ button:disabled {
 
 .formula-exam-tip {
   display: flex;
-  gap: 10px;
-  padding: 14px 16px;
-  margin-top: 22px;
+  gap: 12px;
+  padding: 16px 18px;
+  margin-top: 28px;
   border-radius: 13px;
   color: #40596c;
   background: #f1f6f8;
   font-size: 0.88rem;
-  line-height: 1.75;
+  line-height: 1.82;
 }
 
 .formula-exam-tip strong {
@@ -1972,6 +1976,35 @@ mark {
   line-height: 1.7;
 }
 
+.wrongbook-options {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 13px 0 14px;
+  list-style: none;
+}
+
+.wrongbook-option {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px 9px 10px;
+  border: 1px solid #e0e7ea;
+  border-radius: 12px;
+  color: #334b5e;
+  background: #fafcfd;
+  line-height: 1.65;
+}
+
+.wrongbook-option .option-key {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #f3f8fb;
+  font-size: 0.88rem;
+}
+
 .wrongbook-meta {
   display: flex;
   flex-wrap: wrap;
@@ -2146,12 +2179,12 @@ mark {
   }
 
   .formula-sheet {
-    padding: 19px 16px;
+    padding: 21px 17px;
     border-radius: 19px;
   }
 
   .formula-item {
-    padding: 15px;
+    padding: 18px 16px;
   }
 
   .formula-tag {
@@ -2159,7 +2192,7 @@ mark {
   }
 
   .formula-expression {
-    padding: 11px 12px;
+    padding: 15px 14px;
     font-size: 1rem;
   }
 

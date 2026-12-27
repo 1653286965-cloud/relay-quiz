@@ -364,6 +364,13 @@ describe("wrong-book management", () => {
     await screen.findByRole("heading", { name: "错题本", level: 1 });
 
     expect(screen.getByText(target.stem)).toBeVisible();
+    const singleCard = screen.getByText(target.stem).closest("article")!;
+    const singleOptions = within(singleCard).getByRole("list", { name: "题目选项" });
+    expect(within(singleOptions).getAllByRole("listitem")).toHaveLength(target.options.length);
+    for (const option of target.options) {
+      expect(within(singleOptions).getByText(option.key)).toBeVisible();
+      expect(within(singleOptions).getByText(option.text)).toBeVisible();
+    }
     expect(screen.getByText("累计做错 2 次")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "标记已掌握" }));
     expect(await screen.findByText("这个分类暂时没有题目")).toBeVisible();
@@ -376,5 +383,31 @@ describe("wrong-book management", () => {
     expect(await screen.findByText("错题本还是空的")).toBeVisible();
     expect(await repository.getAllWrong()).toEqual([]);
     unmount();
+  });
+
+  it("shows every option before the answer is expanded for single multiple and judgment mistakes", async () => {
+    const user = userEvent.setup();
+    const targets = (["single", "multiple", "judgment"] as const).map(
+      (type) => questions.find((question) => question.sourceId === "chapter-01" && question.type === type)!
+    );
+    for (const target of targets) {
+      await repository.recordWrong(target.id, [target.options[0].key], new Date("2026-12-22T08:00:00.000Z"));
+    }
+
+    render(<App repository={repository} />);
+    await enterObjective(user);
+    await user.click(screen.getByRole("button", { name: /错题本3 道待巩固/ }));
+    await screen.findByRole("heading", { name: "错题本", level: 1 });
+
+    for (const target of targets) {
+      const card = screen.getByText(target.stem).closest("article")!;
+      const list = within(card).getByRole("list", { name: "题目选项" });
+      expect(within(list).getAllByRole("listitem")).toHaveLength(target.options.length);
+      for (const option of target.options) {
+        expect(within(list).getByText(option.key)).toBeVisible();
+        expect(within(list).getByText(option.text)).toBeVisible();
+      }
+      expect(within(card).getByText("查看正确答案与解析").closest("details")).not.toHaveAttribute("open");
+    }
   });
 });
