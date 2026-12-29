@@ -29,6 +29,7 @@ from build_ppt_references import build_references, render as render_ppt, render_
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 WORKSPACE_DIR = PROJECT_DIR.parent
 DATA_DIR = PROJECT_DIR / "src" / "data"
+CLASSROOM_FILL_FILE = PROJECT_DIR / "scripts" / "content" / "classroom-fills.json"
 
 SOURCES = [
     {
@@ -221,6 +222,59 @@ def extract_fill(
         "analysis": analysis,
         "location": location,
     }
+
+
+def extract_classroom_fills() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Read the manually reviewed fill questions transcribed from the classroom slide."""
+    raw = CLASSROOM_FILL_FILE.read_bytes()
+    payload = json.loads(raw.decode("utf-8"))
+    if payload.get("schemaVersion") != 1:
+        raise ValueError(f"{CLASSROOM_FILL_FILE}: unsupported schema version")
+    source = payload["source"]
+    fills: list[dict[str, Any]] = []
+    for item in payload["items"]:
+        original_no = int(item["originalNo"])
+        stem = normalize(item["prompt"])
+        answers = [str(answer).strip() for answer in item["answers"]]
+        if not answers or any(not answer for answer in answers):
+            raise ValueError(f"{source['id']} fill {original_no}: answers must not be empty")
+        if stem.count("____") != len(answers):
+            raise ValueError(f"{source['id']} fill {original_no}: blank and answer counts differ")
+        analysis = normalize(item["analysis"])
+        location = normalize(item["location"])
+        if not analysis or not location:
+            raise ValueError(f"{source['id']} fill {original_no}: analysis and location are required")
+        fills.append(
+            {
+                "id": f"fill:{source['id']}:{original_no}",
+                "module": "fill",
+                "sourceId": source["id"],
+                "originalNo": original_no,
+                "prompt": stem,
+                "promptParts": stem.split("____"),
+                "answers": answers,
+                "analysis": analysis,
+                "location": location,
+            }
+        )
+    actual_numbers = [item["originalNo"] for item in fills]
+    if actual_numbers != [1, 2, 3, 4, 6, 7, 8, 9, 10]:
+        raise ValueError(f"{source['id']}: unexpected question numbers {actual_numbers}")
+    counts = {
+        "objective": 0,
+        "single": 0,
+        "multiple": 0,
+        "judgment": 0,
+        "fill": len(fills),
+        "short": 0,
+    }
+    manifest = {
+        **source,
+        "file": CLASSROOM_FILL_FILE.relative_to(PROJECT_DIR).as_posix(),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "counts": counts,
+    }
+    return fills, manifest
 
 
 MIDTERM_SHORT_ANSWERS: dict[int, dict[str, Any]] = {
@@ -468,11 +522,15 @@ def build_content() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         all_shorts.extend(shorts)
         manifests.append(manifest)
 
-    if len(all_questions) != 189 or len(all_fills) != 39 or len(all_shorts) != 32:
+    classroom_fills, classroom_manifest = extract_classroom_fills()
+    all_fills.extend(classroom_fills)
+    manifests.append(classroom_manifest)
+
+    if len(all_questions) != 189 or len(all_fills) != 48 or len(all_shorts) != 32:
         raise ValueError(
             f"Unexpected totals: objective={len(all_questions)}, fill={len(all_fills)}, short={len(all_shorts)}"
         )
-    if sum(len(item["answers"]) for item in all_fills) != 41:
+    if sum(len(item["answers"]) for item in all_fills) != 61:
         raise ValueError("Unexpected fill blank total")
     ids = [item["id"] for item in [*all_questions, *all_fills, *all_shorts]]
     if len(ids) != len(set(ids)):
@@ -528,7 +586,7 @@ def main() -> int:
             print("Coverage report is stale: docs/ppt-coverage.md", file=sys.stderr)
             return 1
         print(
-            "Content check passed: 189 objective, 39 fill (41 blanks), 32 short; "
+            "Content check passed: 189 objective, 48 fill (61 blanks), 32 short; "
             f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
         )
         return 0
@@ -539,7 +597,7 @@ def main() -> int:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report_content, encoding="utf-8", newline="\n")
     print(
-        "Generated: 189 objective, 39 fill (41 blanks), 32 short; "
+        "Generated: 189 objective, 48 fill (61 blanks), 32 short; "
         f"PPT mapped {ppt_payload['coverage']['mapped']} of {ppt_payload['coverage']['total']}."
     )
     return 0

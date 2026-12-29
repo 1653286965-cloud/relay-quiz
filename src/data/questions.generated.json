@@ -84,6 +84,22 @@
         "fill": 4,
         "short": 2
       }
+    },
+    {
+      "id": "classroom-01",
+      "title": "课堂补充填空",
+      "shortTitle": "课堂补充填空",
+      "description": "课堂投影中的继电保护基础概念、零序保护和变压器气体保护填空题",
+      "file": "scripts/content/classroom-fills.json",
+      "sha256": "4cf3a3c2b46f25ec0e6f4bf75cd2c2efdd437105dab1e87625b022ba49aeb858",
+      "counts": {
+        "objective": 0,
+        "single": 0,
+        "multiple": 0,
+        "judgment": 0,
+        "fill": 9,
+        "short": 0
+      }
     }
   ],
   "questions": [

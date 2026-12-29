@@ -45,7 +45,8 @@ describe("home and study modules", () => {
     await screen.findByRole("heading", { name: "继电保护刷题" });
 
     expect(screen.getByRole("button", { name: /进入客观题闯关/ })).toHaveTextContent("189");
-    expect(screen.getByRole("button", { name: /进入填空题识记/ })).toHaveTextContent("39");
+    expect(screen.getByRole("button", { name: /进入填空题识记/ })).toHaveTextContent("48");
+    expect(screen.getByRole("button", { name: /进入填空题识记/ })).toHaveTextContent("61 个空");
     expect(screen.getByRole("button", { name: /进入简答题背诵/ })).toHaveTextContent("32");
     expect(screen.getByText("106 单选 · 10 多选 · 73 判断")).toBeInTheDocument();
     expect(screen.getByText("老师标准答案直接可见 · 核心答案高亮")).toBeInTheDocument();
@@ -100,6 +101,20 @@ describe("home and study modules", () => {
     expect(within(card).getByText(/返回系数等于/)).not.toBeVisible();
     await user.click(within(card).getByText("查看解析"));
     await expect(within(card).findByText(/第二章 第2页/)).resolves.toBeVisible();
+  });
+
+  it("renders the classroom-slide questions as fill-in items with highlighted answers", async () => {
+    const user = userEvent.setup();
+    render(<App repository={repository} />);
+    await screen.findByRole("heading", { name: "继电保护刷题" });
+    await user.click(screen.getByRole("button", { name: /进入填空题识记/ }));
+    await screen.findByRole("heading", { name: "填空题识记" });
+
+    await user.type(screen.getByRole("searchbox", { name: "搜索填空题" }), "电抗变换器");
+    const card = screen.getByRole("article", { name: /课堂补充填空.*第 4 题/ });
+    expect(Array.from(card.querySelectorAll("mark")).map((mark) => mark.textContent)).toEqual(["复变数"]);
+    await user.click(within(card).getByText("查看解析"));
+    expect(within(card).getByText(/具有阻抗量纲的复数/)).toBeVisible();
   });
 
   it("shows the concise teacher-standard short answers without old reminders", async () => {

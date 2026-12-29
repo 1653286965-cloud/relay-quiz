@@ -1603,9 +1603,9 @@
     ]
   },
   "coverage": {
-    "total": 260,
+    "total": 269,
     "mapped": 138,
-    "unmapped": 122,
+    "unmapped": 131,
     "byModule": {
       "objective": {
         "mapped": 98,
@@ -1614,8 +1614,8 @@
       },
       "fill": {
         "mapped": 35,
-        "total": 39,
-        "unmapped": 4
+        "total": 48,
+        "unmapped": 13
       },
       "short": {
         "mapped": 5,
@@ -1628,6 +1628,15 @@
       "fill:chapter-02:23",
       "fill:chapter-02:6",
       "fill:chapter-04:13",
+      "fill:classroom-01:1",
+      "fill:classroom-01:10",
+      "fill:classroom-01:2",
+      "fill:classroom-01:3",
+      "fill:classroom-01:4",
+      "fill:classroom-01:6",
+      "fill:classroom-01:7",
+      "fill:classroom-01:8",
+      "fill:classroom-01:9",
       "q:chapter-01:judgment:51",
       "q:chapter-01:judgment:52",
       "q:chapter-01:judgment:53",

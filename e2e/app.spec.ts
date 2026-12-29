@@ -9,7 +9,7 @@ test("home exposes four modules and an incorrect objective answer reveals its ex
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "继电保护刷题" })).toBeVisible();
   await expect(page.getByRole("button", { name: /进入客观题闯关/ })).toContainText("189");
-  await expect(page.getByRole("button", { name: /进入填空题识记/ })).toContainText("39");
+  await expect(page.getByRole("button", { name: /进入填空题识记/ })).toContainText("48");
   await expect(page.getByRole("button", { name: /进入简答题背诵/ })).toContainText("32");
   await expect(page.getByRole("button", { name: /进入公式速记/ })).toContainText("2");
 
@@ -104,7 +104,7 @@ test("production PWA reloads from the offline cache after first load", async ({ 
   await expect(page.getByRole("heading", { name: "继电保护刷题" })).toBeVisible();
   await page.getByRole("button", { name: /进入填空题识记/ }).click();
   await expect(page.getByRole("heading", { name: "填空题识记" })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(39);
+  await expect(page.getByRole("article")).toHaveCount(48);
 });
 
 for (const viewport of [

@@ -18,8 +18,8 @@ describe("generated learning content", () => {
   });
 
   it("keeps the agreed module counts", () => {
-    expect(studyFile.fills).toHaveLength(39);
-    expect(studyFile.fills.reduce((total, item) => total + item.answers.length, 0)).toBe(41);
+    expect(studyFile.fills).toHaveLength(48);
+    expect(studyFile.fills.reduce((total, item) => total + item.answers.length, 0)).toBe(61);
     expect(studyFile.shorts).toHaveLength(32);
   });
 
@@ -56,8 +56,8 @@ describe("generated learning content", () => {
       ...studyFile.fills.map((item) => item.id),
       ...studyFile.shorts.map((item) => item.id)
     ];
-    expect(ids).toHaveLength(260);
-    expect(new Set(ids).size).toBe(260);
+    expect(ids).toHaveLength(269);
+    expect(new Set(ids).size).toBe(269);
   });
 
   it("keeps every objective answer aligned with its available options", () => {
@@ -83,6 +83,25 @@ describe("generated learning content", () => {
     expect(doubleBlank?.promptParts.join("［空］")).toBe(
       "在定时限过电流保护中，继电器返回电流与动作电流之比称为［空］系数，电磁式电流继电器的该系数一般［空］（填“大于”或“小于”）1。"
     );
+  });
+
+  it("includes all nine classroom-slide fill questions with reviewed answers and analysis", () => {
+    const classroomFills = studyFile.fills.filter((item) => item.sourceId === "classroom-01");
+    expect(classroomFills.map((item) => item.originalNo)).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 10]);
+    expect(classroomFills.map((item) => item.answers)).toEqual([
+      ["选择性", "速动性", "灵敏性", "可靠性"],
+      ["三相完全星形接线", "两相不完全星形接线", "两相电流差接线"],
+      ["零序电流滤过器", "零序电流互感器"],
+      ["复变数"],
+      ["短路点", "中性点"],
+      ["从线路流向母线", "从母线流向线路"],
+      ["零", "√3Uₚₕ"],
+      ["Σ3I₀−3I₀", "3I₀"],
+      ["信号", "跳闸"]
+    ]);
+    expect(classroomFills.reduce((total, item) => total + item.answers.length, 0)).toBe(20);
+    expect(classroomFills.every((item) => item.analysis.length > 30 && item.location.length > 0)).toBe(true);
+    expect(classroomFills.every((item) => item.pptRefs?.length === 0)).toBe(true);
   });
 
   it("uses concise teacher-standard short answers for chapters 1 and 2", () => {
@@ -127,7 +146,7 @@ describe("generated learning content", () => {
   });
 
   it("records source hashes and accurate per-source counts", () => {
-    expect(questionsFile.sources).toHaveLength(5);
+    expect(questionsFile.sources).toHaveLength(6);
     for (const source of questionsFile.sources) {
       expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
       const questionCount = questionsFile.questions.filter((question) => question.sourceId === source.id).length;
